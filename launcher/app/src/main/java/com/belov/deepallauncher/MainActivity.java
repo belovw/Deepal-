@@ -169,11 +169,12 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         });
     }
 
-    /** Gear values confirmed on the car: 0 = P, 2 = N, 3 = D. Others stay raw until checked. */
+    /** Gear values confirmed on the car: 0 = P, 1 = R, 2 = N, 3 = D. */
     private static String gearName(String raw) {
         switch (raw) {
             case "0": return "P (0)";
             case "2": return "N (2)";
+            case "1": return "R (1)";
             case "3": return "D (3)";
             default: return raw;
         }

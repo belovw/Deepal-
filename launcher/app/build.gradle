@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+// CI passes GITHUB_RUN_NUMBER; it is used as versionCode so every build installs over the previous one.
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
 android {
     namespace 'com.belov.deepallauncher'
     compileSdk 34
@@ -14,8 +17,8 @@ android {
         applicationId 'com.belov.deepallauncher'
         minSdk 30
         targetSdk 34
-        versionCode 1
-        versionName '0.1.0'
+        versionCode runNumber
+        versionName "0.1.${runNumber}"
         // CI sets GITHUB_RUN_NUMBER and GITHUB_SHA; local builds show "local".
         buildConfigField 'String', 'BUILD_ID', "\"" + (System.getenv('GITHUB_RUN_NUMBER') ?: 'local') + "-" + (System.getenv('GITHUB_SHA') ?: 'dev').take(7) + "\""
     }

@@ -32,10 +32,10 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
     /** Topic from the head unit log -> label shown on the car panel. */
     private static final Map<String, String> CAR_LABELS = new HashMap<>();
     static {
-        CAR_LABELS.put("DrivingInfo/Speed", "Speed");
-        CAR_LABELS.put("DrivingInfo/Gear", "Gear");
-        CAR_LABELS.put("DrivingInfo/SteeringWheelAngle", "Steering");
-        CAR_LABELS.put("EnergyInfo/LowVoltBatteryVoltage", "12 V battery");
+        CAR_LABELS.put("DrivingInfo/Speed", "Скорость, км/ч");
+        CAR_LABELS.put("DrivingInfo/Gear", "Передача");
+        CAR_LABELS.put("DrivingInfo/SteeringWheelAngle", "Руль, ° (+ влево)");
+        CAR_LABELS.put("EnergyInfo/LowVoltBatteryVoltage", "АКБ 12 В, В");
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -149,7 +149,9 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         if (view == null) {
             return;
         }
-        final String text = CAR_LABELS.get(topic) + ": " + rawValue;
+        final String shown = "DrivingInfo/Gear".equals(topic) && "0".equals(rawValue)
+                ? "P (0)" : rawValue;
+        final String text = CAR_LABELS.get(topic) + ": " + shown;
         ui.post(new Runnable() {
             @Override
             public void run() {

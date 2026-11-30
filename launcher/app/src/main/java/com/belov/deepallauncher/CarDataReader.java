@@ -52,16 +52,23 @@ public class CarDataReader {
 
     private void readLoop() {
         try {
-            process = new ProcessBuilder("logcat", "-v", "threadtime", "-T", "1", "MessageProperty:I", "*:S")
+            process = new ProcessBuilder("logcat", "-v", "threadtime", "-T", "1", "MessageProperty:V", "*:S")
                     .redirectErrorStream(true)
                     .start();
             listener.onStatus("logcat: connected");
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
                 String line;
+                int lines = 0;
+                int matched = 0;
                 while (running && (line = reader.readLine()) != null) {
+                    lines++;
                     Matcher m = RECEIVE_LINE.matcher(line);
                     if (m.find()) {
+                        matched++;
                         listener.onCarValue(m.group(1).trim(), m.group(3).trim());
+                    }
+                    if (lines % 50 == 0 || lines < 5) {
+                        listener.onStatus("logcat lines=" + lines + " matched=" + matched);
                     }
                 }
             }

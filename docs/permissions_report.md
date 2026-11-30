@@ -102,3 +102,22 @@ compileSdk 34, minSdk 30, targetSdk 34
 Не найдено в проверенных файлах: `INJECT_EVENTS` (объявлено в манифесте, но вызовов `injectInputEvent` или `input tap` в проверенном коде нет), `REQUEST_INSTALL_PACKAGES` (вызовов установки в `PluginMarketplaceBootstrap` нет). Остальные файлы проекта не проверялись, поэтому вывод о неиспользовании предварительный.
 
 Не проверено: `FOREGROUND_SERVICE_LOCATION` для библиотечного сервиса.
+
+## 8. Полная проверка по исходникам (sources.zip, 1929 файлов приложения)
+
+Проверено по всем Java-файлам приложения `com.deepalhome`.
+
+| Разрешение / API | Где используется | Статус |
+|---|---|---|
+| WRITE_SECURE_SETTINGS | `AccessibilityManagerHelper`: `Settings.Secure.putInt("accessibility_enabled")` | Используется. Выдаётся через ADB (`OneKeyAdbUtil`) |
+| MANAGE_EXTERNAL_STORAGE | `FileBrowserActivity`, `FirstLaunchView`, `StoragePermissionUtils`: `Environment.isExternalStorageManager()` | Используется. Выдаётся через `appops` в ADB-скрипте |
+| READ_LOGS | `LogcatUtil`: запускает `logcat` | Используется. Выдаётся через ADB |
+| EXPAND_STATUS_BAR | `LauncherFragment`: через рефлексию вызывает `expandNotificationsPanel` у `statusbar` | Используется. Скрытый API, зависит от прошивки |
+| INJECT_EVENTS | `VirtualDisplayView`: рефлексия на `injectInputEvent` | Используется. В ADB-скрипте не выдаётся, поэтому без ручной выдачи вызов, вероятно, упадёт |
+| REQUEST_INSTALL_PACKAGES | Нигде не запрашивается. Установка APK идёт через `ACTION_VIEW` в `S05AppUpdateManager` | Не используется, можно убрать из манифеста |
+| POST_NOTIFICATIONS | В коде приложения не запрашивается, только в библиотеке androidx | Не запрашивается (см. раздел 2) |
+
+Прочее:
+- `ServiceManager` (`LauncherFragment`) и рефлексия на `statusbar`: скрытые API, в прошивке могут работать по-разному. Это тот же риск, что и в разделе 6.
+- Umeng (`commonsdk`): внутри есть `ProcessBuilder` и проверка на `su`. Это определение рута в аналитическом SDK. Для политики конфиденциальности это важно.
+- Переводы: из 1466 ключей 865 найдены в Java-коде. 601 ключ в Java не найден. Часть из них может использоваться в XML-разметке (`layout`), которой в архиве нет. Список в `docs/strings_translation_filled.csv`, колонка `used_in_java`.

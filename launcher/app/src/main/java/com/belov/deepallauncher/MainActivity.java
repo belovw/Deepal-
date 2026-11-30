@@ -149,8 +149,7 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         if (view == null) {
             return;
         }
-        final String shown = "DrivingInfo/Gear".equals(topic) && "0".equals(rawValue)
-                ? "P (0)" : rawValue;
+        final String shown = "DrivingInfo/Gear".equals(topic) ? gearName(rawValue) : rawValue;
         final String text = CAR_LABELS.get(topic) + ": " + shown;
         ui.post(new Runnable() {
             @Override
@@ -168,6 +167,16 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
                 statusView.setText(status);
             }
         });
+    }
+
+    /** Gear values confirmed on the car: 0 = P, 2 = N, 3 = D. Others stay raw until checked. */
+    private static String gearName(String raw) {
+        switch (raw) {
+            case "0": return "P (0)";
+            case "2": return "N (2)";
+            case "3": return "D (3)";
+            default: return raw;
+        }
     }
 
     private void loadApps() {

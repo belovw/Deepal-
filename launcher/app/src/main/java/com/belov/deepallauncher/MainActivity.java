@@ -1,0 +1,234 @@
+package com.belov.deepallauncher;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.BaseAdapter;
+import android.widget.GridView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+public class MainActivity extends Activity implements CarDataReader.Listener {
+
+    /** Topic from the head unit log -> label shown on the car panel. */
+    private static final Map<String, String> CAR_LABELS = new HashMap<>();
+    static {
+        CAR_LABELS.put("DrivingInfo/Speed", "Speed");
+        CAR_LABELS.put("DrivingInfo/Gear", "Gear");
+        CAR_LABELS.put("DrivingInfo/SteeringWheelAngle", "Steering");
+        CAR_LABELS.put("EnergyInfo/LowVoltBatteryVoltage", "12 V battery");
+    }
+
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private final List<ResolveInfo> apps = new ArrayList<>();
+    private final Map<String, TextView> carViews = new HashMap<>();
+    private TextView clockView;
+    private TextView statusView;
+    private AppAdapter adapter;
+    private CarDataReader reader;
+
+    private final Runnable clockTick = new Runnable() {
+        @Override
+        public void run() {
+            clockView.setText(new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date()));
+            ui.postDelayed(this, 15_000);
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.HORIZONTAL);
+        root.setBackgroundColor(Color.rgb(12, 12, 16));
+        root.setPadding(dp(16), dp(16), dp(16), dp(16));
+
+        // Left: header + app grid.
+        LinearLayout left = new LinearLayout(this);
+        left.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams leftLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 3f);
+        root.addView(left, leftLp);
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        clockView = text(40, Color.WHITE);
+        statusView = text(14, Color.GRAY);
+        statusView.setPadding(dp(16), 0, 0, 0);
+        header.addView(clockView);
+        header.addView(statusView);
+        left.addView(header);
+
+        GridView grid = new GridView(this);
+        grid.setNumColumns(5);
+        grid.setVerticalSpacing(dp(12));
+        grid.setHorizontalSpacing(dp(12));
+        grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+        adapter = new AppAdapter();
+        grid.setAdapter(adapter);
+        grid.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                launch(apps.get(position).activityInfo.packageName);
+            }
+        });
+        left.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        // Right: car panel.
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(16), dp(8), 0, 0);
+        TextView title = text(18, Color.LTGRAY);
+        title.setText("Car");
+        panel.addView(title);
+        for (Map.Entry<String, String> e : CAR_LABELS.entrySet()) {
+            TextView row = text(22, Color.WHITE);
+            row.setText(e.getValue() + ": —");
+            row.setPadding(0, dp(10), 0, 0);
+            carViews.put(e.getKey(), row);
+            panel.addView(row);
+        }
+        root.addView(panel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+
+        setContentView(root);
+        loadApps();
+        reader = new CarDataReader(this);
+        reader.start();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ui.post(clockTick);
+    }
+
+    @Override
+    protected void onPause() {
+        ui.removeCallbacks(clockTick);
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        reader.stop();
+        super.onDestroy();
+    }
+
+    /** Launcher must not close on Back. */
+    @Override
+    public void onBackPressed() {
+    }
+
+    @Override
+    public void onCarValue(String topic, String rawValue) {
+        final TextView view = carViews.get(topic);
+        if (view == null) {
+            return;
+        }
+        final String text = CAR_LABELS.get(topic) + ": " + rawValue;
+        ui.post(new Runnable() {
+            @Override
+            public void run() {
+                view.setText(text);
+            }
+        });
+    }
+
+    @Override
+    public void onStatus(String status) {
+        ui.post(new Runnable() {
+            @Override
+            public void run() {
+                statusView.setText(status);
+            }
+        });
+    }
+
+    private void loadApps() {
+        PackageManager pm = getPackageManager();
+        Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+        for (ResolveInfo info : pm.queryIntentActivities(main, 0)) {
+            if (!info.activityInfo.packageName.equals(getPackageName())) {
+                apps.add(info);
+            }
+        }
+        apps.sort((a, b) -> a.loadLabel(pm).toString().compareToIgnoreCase(b.loadLabel(pm).toString()));
+    }
+
+    private void launch(String packageName) {
+        Intent intent = getPackageManager().getLaunchIntentForPackage(packageName);
+        if (intent != null) {
+            startActivity(intent);
+        }
+    }
+
+    private TextView text(int sp, int color) {
+        TextView tv = new TextView(this);
+        tv.setTextSize(sp);
+        tv.setTextColor(color);
+        return tv;
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private class AppAdapter extends BaseAdapter {
+        @Override
+        public int getCount() {
+            return apps.size();
+        }
+
+        @Override
+        public Object getItem(int position) {
+            return apps.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return position;
+        }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            PackageManager pm = getPackageManager();
+            ResolveInfo info = apps.get(position);
+            LinearLayout cell = new LinearLayout(MainActivity.this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER);
+            cell.setPadding(dp(4), dp(8), dp(4), dp(8));
+
+            ImageView icon = new ImageView(MainActivity.this);
+            Drawable d = info.loadIcon(pm);
+            icon.setImageDrawable(d);
+            cell.addView(icon, new LinearLayout.LayoutParams(dp(56), dp(56)));
+
+            TextView label = text(13, Color.WHITE);
+            label.setGravity(Gravity.CENTER);
+            label.setSingleLine(true);
+            label.setText(info.loadLabel(pm));
+            cell.addView(label);
+            return cell;
+        }
+    }
+}

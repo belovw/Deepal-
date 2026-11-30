@@ -85,4 +85,20 @@ compileSdk 34, minSdk 30, targetSdk 34
 - `SystemBarStateProvider` (exported): код не проверялся подробно, в ветке только объявление.
 - `AccessibilityDaemonService`: создаёт канал и уведомление, вызывает `startForeground`. Запроса `POST_NOTIFICATIONS` нет.
 
-Не проверено по коду: использование `WRITE_SECURE_SETTINGS`, `INJECT_EVENTS`, `REQUEST_INSTALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`; `FOREGROUND_SERVICE_LOCATION` для библиотечного сервиса.
+- `MusicCustomBridgeDispatcher`: доступ к методам ограничен списком вызывающих пакетов. Неподходящий вызов получает `caller_not_allowed`. Список `MUSIC_CUSTOM_XPOSED_PACKAGES` в проверенных файлах не раскрыт.
+
+### Системные разрешения: как они выдаются
+
+`OneKeyAdbUtil` выдаёт системные разрешения командами ADB, а не через приложение:
+- `pm grant ... READ_LOGS`
+- `pm grant ... WRITE_SECURE_SETTINGS`
+- `pm grant ... SYSTEM_ALERT_WINDOW`
+- `pm grant ... ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`
+- `cmd notification allow_listener ... MusicService`
+- `appops set --uid ... MANAGE_EXTERNAL_STORAGE allow`
+
+Это значит, что разрешения WRITE_SECURE_SETTINGS, READ_LOGS и MANAGE_EXTERNAL_STORAGE получает не сам пользователь через систему, а через USB или беспроводной ADB. Для безопасности важно, что это явный шаг пользователя, а не скрытая выдача.
+
+Не найдено в проверенных файлах: `INJECT_EVENTS` (объявлено в манифесте, но вызовов `injectInputEvent` или `input tap` в проверенном коде нет), `REQUEST_INSTALL_PACKAGES` (вызовов установки в `PluginMarketplaceBootstrap` нет). Остальные файлы проекта не проверялись, поэтому вывод о неиспользовании предварительный.
+
+Не проверено: `FOREGROUND_SERVICE_LOCATION` для библиотечного сервиса.

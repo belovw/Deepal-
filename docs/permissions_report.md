@@ -120,4 +120,4 @@ compileSdk 34, minSdk 30, targetSdk 34
 Прочее:
 - `ServiceManager` (`LauncherFragment`) и рефлексия на `statusbar`: скрытые API, в прошивке могут работать по-разному. Это тот же риск, что и в разделе 6.
 - Umeng (`commonsdk`): внутри есть `ProcessBuilder` и проверка на `su`. Это определение рута в аналитическом SDK. Для политики конфиденциальности это важно.
-- Переводы: из 1466 ключей 865 найдены в Java-коде. 601 ключ в Java не найден. Часть из них может использоваться в XML-разметке (`layout`), которой в архиве нет. Список в `docs/strings_translation_filled.csv`, колонка `used_in_java`.
+- Переводы: из 1466 ключей 865 используются в Java-коде. Ещё 339 найдены только в XML (layout, values, xml, манифест). 262 ключа не используются ни в одном проверенном файле: это `used=no` в `docs/strings_translation_filled.csv`. Не проверены только drawable, anim, color и raw XML, потому что они не выгружались.

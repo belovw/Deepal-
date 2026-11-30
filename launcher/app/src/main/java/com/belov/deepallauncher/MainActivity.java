@@ -14,10 +14,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -45,6 +47,12 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
     private TextView statusView;
     private AppAdapter adapter;
     private CarDataReader reader;
+
+    // Latest vehicle state, used to gate control commands.
+    private volatile String gearRaw = "";
+    private volatile double speed = 0;
+    private Button btnFold;
+    private Button btnUnfold;
 
     private final Runnable clockTick = new Runnable() {
         @Override
@@ -112,6 +120,22 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
             carViews.put(e.getKey(), row);
             panel.addView(row);
         }
+
+        // Control section — experimental. Enabled only while parked and stopped.
+        TextView ctlTitle = text(14, Color.LTGRAY);
+        ctlTitle.setText("Управление (только на P)");
+        ctlTitle.setPadding(0, dp(24), 0, dp(6));
+        panel.addView(ctlTitle);
+        btnFold = new Button(this);
+        btnFold.setText("Зеркала сложить");
+        btnFold.setOnClickListener(v -> sendControl(CarControl.META_MIRROR_FOLD, "зеркала сложить"));
+        panel.addView(btnFold);
+        btnUnfold = new Button(this);
+        btnUnfold.setText("Зеркала разложить");
+        btnUnfold.setOnClickListener(v -> sendControl(CarControl.META_MIRROR_UNFOLD, "зеркала разложить"));
+        panel.addView(btnUnfold);
+        updateControlEnabled();
+
         root.addView(panel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         setContentView(root);
@@ -149,14 +173,47 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         if (view == null) {
             return;
         }
+        if ("DrivingInfo/Gear".equals(topic)) {
+            gearRaw = rawValue;
+        } else if ("DrivingInfo/Speed".equals(topic)) {
+            try {
+                speed = Double.parseDouble(rawValue);
+            } catch (NumberFormatException ignored) {
+            }
+        }
         final String shown = "DrivingInfo/Gear".equals(topic) ? gearName(rawValue) : rawValue;
         final String text = CAR_LABELS.get(topic) + ": " + shown;
         ui.post(new Runnable() {
             @Override
             public void run() {
                 view.setText(text);
+                updateControlEnabled();
             }
         });
+    }
+
+    /** Commands are allowed only in Park (gear 0) and at a standstill. */
+    private boolean isParkStill() {
+        return "0".equals(gearRaw) && speed <= 0.5;
+    }
+
+    private void updateControlEnabled() {
+        boolean on = isParkStill();
+        if (btnFold != null) {
+            btnFold.setEnabled(on);
+        }
+        if (btnUnfold != null) {
+            btnUnfold.setEnabled(on);
+        }
+    }
+
+    private void sendControl(int metaId, String label) {
+        if (!isParkStill()) {
+            Toast.makeText(this, "Только на стоянке (P)", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String result = CarControl.send(this, metaId, null);
+        Toast.makeText(this, label + ": " + result, Toast.LENGTH_SHORT).show();
     }
 
     @Override

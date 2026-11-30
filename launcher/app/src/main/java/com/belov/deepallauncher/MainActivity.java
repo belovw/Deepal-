@@ -18,6 +18,7 @@ import android.widget.Button;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,13 +48,6 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
     private TextView statusView;
     private AppAdapter adapter;
     private CarDataReader reader;
-
-    // Latest vehicle state, used to gate control commands.
-    private volatile String gearRaw = "";
-    private volatile double speed = 0;
-    private Button btnFold;
-    private Button btnUnfold;
-    private TextView ctlHint;
 
     private final Runnable clockTick = new Runnable() {
         @Override
@@ -107,12 +101,15 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         });
         left.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // Right: car panel.
+        // Right: scrollable car panel + controls.
+        ScrollView scroll = new ScrollView(this);
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(16), dp(8), 0, 0);
+        scroll.addView(panel);
+
         TextView title = text(18, Color.LTGRAY);
-        title.setText("Car");
+        title.setText("Авто");
         panel.addView(title);
         for (Map.Entry<String, String> e : CAR_LABELS.entrySet()) {
             TextView row = text(22, Color.WHITE);
@@ -122,25 +119,20 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
             panel.addView(row);
         }
 
-        // Control section — experimental. Enabled only while parked and stopped.
-        TextView ctlTitle = text(14, Color.LTGRAY);
-        ctlTitle.setText("Управление (только на P)");
+        // Controls. metaId pairs from the firmware catalog; direction (вкл/выкл) to confirm on the car.
+        TextView ctlTitle = text(16, Color.LTGRAY);
+        ctlTitle.setText("Управление");
         ctlTitle.setPadding(0, dp(24), 0, dp(6));
         panel.addView(ctlTitle);
-        btnFold = new Button(this);
-        btnFold.setText("Зеркала сложить");
-        btnFold.setOnClickListener(v -> sendControl(CarControl.META_MIRROR_FOLD, "зеркала сложить"));
-        panel.addView(btnFold);
-        btnUnfold = new Button(this);
-        btnUnfold.setText("Зеркала разложить");
-        btnUnfold.setOnClickListener(v -> sendControl(CarControl.META_MIRROR_UNFOLD, "зеркала разложить"));
-        panel.addView(btnUnfold);
-        ctlHint = text(12, Color.GRAY);
-        ctlHint.setPadding(0, dp(4), 0, 0);
-        panel.addView(ctlHint);
-        updateControlEnabled();
+        addControlRow(panel, "Ближний свет", 1042, 1043, "Вкл", "Выкл");
+        addControlRow(panel, "Габариты", 1044, 1045, "Вкл", "Выкл");
+        addControlRow(panel, "Задние ПТФ", 1047, 1048, "Вкл", "Выкл");
+        addControlRow(panel, "Авто-дальний", 1040, 1041, "Вкл", "Выкл");
+        addControlRow(panel, "Зеркала", 1094, 1095, "Разложить", "Сложить");
+        addControlRow(panel, "Обогрев зеркал", 1360, 1361, "Вкл", "Выкл");
+        addControlRow(panel, "Обогрев руля", 1307, 1308, "Вкл", "Выкл");
 
-        root.addView(panel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        root.addView(scroll, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         setContentView(root);
         loadApps();
@@ -177,52 +169,14 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         if (view == null) {
             return;
         }
-        if ("DrivingInfo/Gear".equals(topic)) {
-            gearRaw = rawValue;
-        } else if ("DrivingInfo/Speed".equals(topic)) {
-            try {
-                speed = Double.parseDouble(rawValue);
-            } catch (NumberFormatException ignored) {
-            }
-        }
         final String shown = "DrivingInfo/Gear".equals(topic) ? gearName(rawValue) : rawValue;
         final String text = CAR_LABELS.get(topic) + ": " + shown;
         ui.post(new Runnable() {
             @Override
             public void run() {
                 view.setText(text);
-                updateControlEnabled();
             }
         });
-    }
-
-    /** Commands are allowed only in Park (gear 0) and at a standstill. */
-    private boolean isParkStill() {
-        return "0".equals(gearRaw) && speed <= 0.5;
-    }
-
-    private void updateControlEnabled() {
-        boolean on = isParkStill();
-        if (btnFold != null) {
-            btnFold.setEnabled(on);
-        }
-        if (btnUnfold != null) {
-            btnUnfold.setEnabled(on);
-        }
-        if (ctlHint != null) {
-            ctlHint.setText(on
-                    ? "Готово (P, стоп)"
-                    : "Доступно только на P (сейчас " + gearName(gearRaw) + ", " + speed + " км/ч)");
-        }
-    }
-
-    private void sendControl(int metaId, String label) {
-        if (!isParkStill()) {
-            Toast.makeText(this, "Только на стоянке (P)", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        String result = CarControl.send(this, metaId, null);
-        Toast.makeText(this, label + ": " + result, Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -235,12 +189,38 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         });
     }
 
+    /** One control row: a label and two buttons that send the two metaIds of the function. */
+    private void addControlRow(LinearLayout panel, String label, int metaA, int metaB, String aText, String bText) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(4), 0, 0);
+        TextView lbl = text(14, Color.WHITE);
+        lbl.setText(label);
+        lbl.setWidth(dp(150));
+        row.addView(lbl);
+        Button a = new Button(this);
+        a.setText(aText);
+        a.setOnClickListener(v -> sendMeta(metaA, label + " " + aText));
+        row.addView(a);
+        Button b = new Button(this);
+        b.setText(bText);
+        b.setOnClickListener(v -> sendMeta(metaB, label + " " + bText));
+        row.addView(b);
+        panel.addView(row);
+    }
+
+    private void sendMeta(int metaId, String label) {
+        String result = CarControl.send(this, metaId, null);
+        Toast.makeText(this, label + " (" + metaId + "): " + result, Toast.LENGTH_SHORT).show();
+    }
+
     /** Gear values confirmed on the car: 0 = P, 1 = R, 2 = N, 3 = D. */
     private static String gearName(String raw) {
         switch (raw) {
             case "0": return "P (0)";
-            case "2": return "N (2)";
             case "1": return "R (1)";
+            case "2": return "N (2)";
             case "3": return "D (3)";
             default: return raw;
         }

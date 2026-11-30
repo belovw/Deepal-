@@ -31,8 +31,8 @@ compileSdk 34, minSdk 30, targetSdk 34
 
 ## 2. Чего не хватает
 
-- **POST_NOTIFICATIONS** — не объявлено. Приложение показывает уведомления (`accessibility_daemon_notification_*`, музыка). На Android 13+ (target 34) без этого разрешения уведомления молча не показываются. Нужно добавить и запрашивать в рантайме.
-- **FOREGROUND_SERVICE_LOCATION** — у `com.luck.picture.lib.service.ForegroundService` в манифесте стоит `foregroundServiceType="0x8"` (LOCATION). Для такого типа на Android 14 нужны разрешение FOREGROUND_SERVICE_LOCATION и геолокация. Его нет, так что при запуске сервиса возможен SecurityException. Проверить, вызывается ли он, или переопределить тип в манифесте приложения.
+- **POST_NOTIFICATIONS** — не объявлено, и в коде его запроса нет (проверено в `AccessibilityDaemonService`). На Android 13+ без этого разрешения уведомление сервиса не видно, но сам сервис работает: `startForeground` продолжает выполняться. Нужно добавить разрешение и запрашивать его в рантайме, чтобы пользователь видел уведомление.
+- **FOREGROUND_SERVICE_LOCATION** (гипотеза, не подтверждена) — у `com.luck.picture.lib.service.ForegroundService` в манифесте стоит `foregroundServiceType="0x8"` (LOCATION). Класс из библиотеки, его исходников в проекте нет. Если сервис запускается на Android 14, возможен SecurityException. Проверить: вызывается ли он, и при необходимости переопределить тип в манифесте приложения.
 
 ## 3. Экспортируемые компоненты без защиты (безопасность)
 
@@ -74,3 +74,15 @@ compileSdk 34, minSdk 30, targetSdk 34
 3. Установлено ли приложение как системное (`/system/priv-app` или `/system/app`) или поставлено пользователем.
 
 Тогда можно сравнить запрошенные разрешения с выданными прошивкой. Без этих данных я могу только перечислить разрешения, которые работают лишь у системного приложения или после adb-выдачи.
+
+## 7. Проверка по исходному коду (jadx)
+
+Проверены: `MapHudBridgeService`, `AccessibilityBootReceiver`, `AccessibilityDaemonService`, `WallpaperSubscriptionReceiver`, `MusicCustomBridgeProvider`, `SystemBarStateProvider`, `TargetRuntimeContentProvider`.
+
+- `MapHudBridgeService` (exported): проверяет подпись вызывающего пакета (SHA-256 сертификата через `MapHudBridgeTrust`). Защита надёжная.
+- `MusicCustomBridgeProvider`, `TargetRuntimeContentProvider` (exported): проверяют UID и пакеты вызывающего, после чего решает диспетчер. Список разрешённых пакетов в диспетчере не проверялся.
+- `AccessibilityBootReceiver`, `WallpaperSubscriptionReceiver` (exported): реагируют на `BOOT_COMPLETED` и на действия своего пакета. Защиты разрешением у них нет.
+- `SystemBarStateProvider` (exported): код не проверялся подробно, в ветке только объявление.
+- `AccessibilityDaemonService`: создаёт канал и уведомление, вызывает `startForeground`. Запроса `POST_NOTIFICATIONS` нет.
+
+Не проверено по коду: использование `WRITE_SECURE_SETTINGS`, `INJECT_EVENTS`, `REQUEST_INSTALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`; `FOREGROUND_SERVICE_LOCATION` для библиотечного сервиса.

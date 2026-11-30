@@ -6,12 +6,20 @@ android {
     namespace 'com.belov.deepallauncher'
     compileSdk 34
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId 'com.belov.deepallauncher'
         minSdk 30
         targetSdk 34
         versionCode 1
         versionName '0.1.0'
+        // CI sets GITHUB_RUN_NUMBER and GITHUB_SHA; local builds show "local".
+        buildConfigField 'String', 'BUILD_ID',
+                "\"" + (System.getenv('GITHUB_RUN_NUMBER') ?: 'local') + "-" +
+                (System.getenv('GITHUB_SHA') ?: 'dev').take(7) + "\
     }
 
     compileOptions {

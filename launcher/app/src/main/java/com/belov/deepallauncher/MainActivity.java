@@ -77,6 +77,10 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         statusView.setPadding(dp(16), 0, 0, 0);
         header.addView(clockView);
         header.addView(statusView);
+        TextView buildView = text(12, Color.GRAY);
+        buildView.setText("build " + BuildConfig.BUILD_ID);
+        buildView.setPadding(dp(16), 0, 0, 0);
+        header.addView(buildView);
         left.addView(header);
 
         GridView grid = new GridView(this);

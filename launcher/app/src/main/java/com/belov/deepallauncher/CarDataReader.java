@@ -2,6 +2,8 @@ package com.belov.deepallauncher;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -10,6 +12,9 @@ import java.util.regex.Pattern;
  * Lines look like:
  * "I MessageProperty: receive DrivingInfo/Speed, value : CarPropertyValue{id=0x400000b, ..., value=1.0, ..."
  * Requires android.permission.READ_LOGS (granted via adb: pm grant).
+ *
+ * Uses periodic "logcat -d" dumps instead of a streaming pipe: the streaming
+ * pipe delivered only the first line on the head unit.
  */
 public class CarDataReader {
 
@@ -23,9 +28,10 @@ public class CarDataReader {
 
     private static final Pattern RECEIVE_LINE = Pattern.compile(
             "MessageProperty: receive ([^,]+), value : CarPropertyValue\\{id=(0x[0-9a-fA-F]+), .*?value=([^,]+),");
+    private static final long POLL_INTERVAL_MS = 500;
+    private static final int DUMP_TAIL = 300;
 
     private final Listener listener;
-    private volatile Process process;
     private volatile boolean running;
 
     public CarDataReader(Listener listener) {
@@ -37,46 +43,68 @@ public class CarDataReader {
             return;
         }
         running = true;
-        Thread thread = new Thread(this::readLoop, "car-data-reader");
+        Thread thread = new Thread(this::pollLoop, "car-data-reader");
         thread.setDaemon(true);
         thread.start();
     }
 
     public void stop() {
         running = false;
-        Process p = process;
-        if (p != null) {
-            p.destroy();
-        }
     }
 
-    private void readLoop() {
-        try {
-            process = new ProcessBuilder("logcat", "-v", "threadtime", "-T", "1", "MessageProperty:V", "*:S")
-                    .redirectErrorStream(true)
-                    .start();
-            listener.onStatus("logcat: connected");
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-                String line;
-                int lines = 0;
-                int matched = 0;
-                while (running && (line = reader.readLine()) != null) {
+    private void pollLoop() {
+        String lastLine = null;
+        int lines = 0;
+        int matched = 0;
+        while (running) {
+            try {
+                List<String> dump = dumpLogcat();
+                int start = 0;
+                if (lastLine != null) {
+                    int idx = dump.lastIndexOf(lastLine);
+                    start = idx >= 0 ? idx + 1 : 0;
+                }
+                for (int i = start; i < dump.size(); i++) {
+                    String line = dump.get(i);
                     lines++;
                     Matcher m = RECEIVE_LINE.matcher(line);
                     if (m.find()) {
                         matched++;
                         listener.onCarValue(m.group(1).trim(), m.group(3).trim());
                     }
-                    if (lines % 50 == 0 || lines < 5) {
-                        listener.onStatus("logcat lines=" + lines + " matched=" + matched);
-                    }
+                }
+                if (!dump.isEmpty()) {
+                    lastLine = dump.get(dump.size() - 1);
+                }
+                listener.onStatus("logcat lines=" + lines + " matched=" + matched);
+                Thread.sleep(POLL_INTERVAL_MS);
+            } catch (InterruptedException e) {
+                running = false;
+            } catch (Exception e) {
+                listener.onStatus("logcat error: " + e.getMessage());
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException ie) {
+                    running = false;
                 }
             }
-            listener.onStatus("logcat: stopped");
-        } catch (Exception e) {
-            listener.onStatus("logcat error: " + e.getMessage());
-        } finally {
-            running = false;
         }
+        listener.onStatus("logcat: stopped");
+    }
+
+    private List<String> dumpLogcat() throws Exception {
+        Process p = new ProcessBuilder("logcat", "-d", "-v", "threadtime",
+                "-T", String.valueOf(DUMP_TAIL), "MessageProperty:V", "*:S")
+                .redirectErrorStream(true)
+                .start();
+        List<String> out = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                out.add(line);
+            }
+        }
+        p.waitFor();
+        return out;
     }
 }

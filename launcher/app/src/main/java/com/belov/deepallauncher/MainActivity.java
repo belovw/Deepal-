@@ -53,6 +53,7 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
     private volatile double speed = 0;
     private Button btnFold;
     private Button btnUnfold;
+    private TextView ctlHint;
 
     private final Runnable clockTick = new Runnable() {
         @Override
@@ -134,6 +135,9 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         btnUnfold.setText("Зеркала разложить");
         btnUnfold.setOnClickListener(v -> sendControl(CarControl.META_MIRROR_UNFOLD, "зеркала разложить"));
         panel.addView(btnUnfold);
+        ctlHint = text(12, Color.GRAY);
+        ctlHint.setPadding(0, dp(4), 0, 0);
+        panel.addView(ctlHint);
         updateControlEnabled();
 
         root.addView(panel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
@@ -204,6 +208,11 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         }
         if (btnUnfold != null) {
             btnUnfold.setEnabled(on);
+        }
+        if (ctlHint != null) {
+            ctlHint.setText(on
+                    ? "Готово (P, стоп)"
+                    : "Доступно только на P (сейчас " + gearName(gearRaw) + ", " + speed + " км/ч)");
         }
     }
 

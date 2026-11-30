@@ -3,6 +3,7 @@ package com.belov.deepallauncher;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.util.Log;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -28,9 +29,11 @@ public final class CarControl {
     public static final int META_MIRROR_UNFOLD = 1094;
     public static final int META_LOW_BEAM = 1042;
 
+    private static final String TAG = "DeepalLauncher";
     private static final String ACTION_POST = "com.mega.assist.action.POST";
     private static final String DATA_URI = "DC://com.mega.assist.action";
     private static final String TARGET_PKG = "com.mega.carsettings";
+    private static final String TARGET_CLS = "com.mega.carsettings.mars.CarSettingsActionService";
     private static final String EXTRA_KEY = "NluResponse_str";
 
     private CarControl() {
@@ -63,17 +66,24 @@ public final class CarControl {
             nlu.put("useOffline", false);
             nlu.put("asrRejected", false);
 
+            String json = nlu.toString();
             Intent intent = new Intent(ACTION_POST);
             intent.setData(Uri.parse(DATA_URI));
-            intent.setPackage(TARGET_PKG);
-            intent.putExtra(EXTRA_KEY, nlu.toString());
+            intent.addCategory(Intent.CATEGORY_DEFAULT);
+            intent.setClassName(TARGET_PKG, TARGET_CLS);
+            intent.putExtra(EXTRA_KEY, json);
+            Log.i(TAG, "CarControl send metaId=" + metaId + " json=" + json);
             try {
+                intent.getComponent();
                 ctx.startService(intent);
+                Log.i(TAG, "CarControl startService ok");
             } catch (Exception e) {
+                Log.e(TAG, "CarControl startService failed, trying foreground", e);
                 ctx.startForegroundService(intent);
             }
             return "sent metaId=" + metaId;
         } catch (Exception e) {
+            Log.e(TAG, "CarControl send failed", e);
             return "send failed: " + e.getMessage();
         }
     }

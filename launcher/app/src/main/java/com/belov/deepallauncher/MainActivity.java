@@ -45,6 +45,8 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         CAR_LABELS.put("DrivingInfo/TotalDriveDistance", "Пробег, км");
         CAR_LABELS.put("DrivingInfo/EnginePower", "Мощность (+тяга/−рекуп.)");
         CAR_LABELS.put(CarDataReader.TOPIC_ENGINE, "ДВС (генератор)");
+        CAR_LABELS.put("BodyInfo/EPB", "Ручник (EPB)");
+        CAR_LABELS.put("BodyInfo/GasDetection", "Газ-датчик (воздух салона?)");
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());

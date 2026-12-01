@@ -1,0 +1,547 @@
+1000|Радио воспроизведение|Media Radio Play|Медиа
+1001|Текст песни|Media Lyrics Ctrl|Медиа
+1003|Карта маршрут настройка|Navi Map Journey Setting|Навигация
+1005|Пункт назначения поиск вокруг маршрут|Navi Dest Search Around Route|Навигация
+1006|Запрос местоположение|Navi Query Locate|Навигация
+1007|Запрос местоположение|Navi Query Locate|Навигация
+1008|Запрос маршрут|Navi Query Journey|Навигация
+1009|Запрос маршрут проверка|Navi Query Route Inspect|Навигация
+1010|Привычки радар предупреждение|Vehicle Drive Driving Habits Radar Warning|Вождение
+1011|Запрос маршрут|Navi Query Route|Навигация
+1012|Привычки радар предупреждение|Vehicle Drive Driving Habits Radar Warning|Вождение
+1013|Карта маршрут маршрут тип переключение|Navi Map Journey Route Type Switch|Навигация
+1014|Запрос маршрут|Navi Query Journey|Навигация
+1015|Запрос маршрут инфо|Navi Query Journey Info|Навигация
+1016|Карта маршрут перестроить маршрут|Navi Map Journey Replan Route|Навигация
+1017|Карта маршрут стоп|Navi Map Journey Stop|Навигация
+1018|Карта маршрут вид|Navi Map Journey View|Навигация
+1019|Карта вид режим|Navi Map View Mode|Навигация
+1020|Карта вид масштаб|Navi Map View Resize|Навигация
+1021|Карта избранное|Navi Map Favorite Ctrl|Навигация
+1022|Карта избранное|Navi Map Favorite Ctrl|Навигация
+1023|Настройка|Navi Setting|Навигация
+1024|Карта маршрут настройка|Navi Map Journey Setting|Навигация
+1025|Приложение|App Ctrl|Прочее
+1026|Музыка воспроизведение|Media Music Play|Медиа
+1027|Музыка воспроизведение|Media Music Play|Медиа
+1028|Музыка воспроизведение|Media Music Play|Медиа
+1029|Исключить|Media Exclude|Медиа
+1031|ИИ чат ИИ чат|Llm Chat Llm Chat|Прочее
+1032|Пункт назначения поехать история|Navi Dest Go History|Навигация
+1033|Воспроизведение|Media Play|Медиа
+1034|Программа воспроизведение|Media Programme Play|Медиа
+1035|Переключение|Media Switch|Медиа
+1036|Программа воспроизведение|Media Programme Play|Медиа
+1037|Переключение|Media Switch|Медиа
+1038|Программа воспроизведение|Media Programme Play|Медиа
+1039|Запрос|Media Query|Медиа
+1040|Авторежим дальнего света|Vehicle Ctrl High Beam Light Auto Mode|Кузов/свет
+1041|Авторежим дальнего света|Vehicle Ctrl High Beam Light Auto Mode|Кузов/свет
+1042|Ближний свет|Vehicle Ctrl Low Beam Light|Кузов/свет
+1043|Ближний свет|Vehicle Ctrl Low Beam Light|Кузов/свет
+1044|Габаритные огни|Vehicle Ctrl Position Light|Кузов/свет
+1045|Габаритные огни|Vehicle Ctrl Position Light|Кузов/свет
+1047|Задние ПТФ|Vehicle Ctrl Rear Fog Light|Кузов/свет
+1048|Задние ПТФ|Vehicle Ctrl Rear Fog Light|Кузов/свет
+1051|Автоматические фары|Vehicle Ctrl Headlight Auto Headlight|Кузов/свет
+1052|Автоматические фары|Vehicle Ctrl Headlight Auto Headlight|Кузов/свет
+1053|Подсветка салона|Vehicle Ctrl Atmosphere Light|Кузов/свет
+1054|Подсветка салона|Vehicle Ctrl Atmosphere Light|Кузов/свет
+1055|Режим подсветки салона|Vehicle Ctrl Atmosphere Light Mode Adjust|Кузов/свет
+1056|Режим невесомости сиденья|Vehicle Ctrl Seat Zero Gravity|Кузов/свет
+1057|Режим невесомости сиденья|Vehicle Ctrl Seat Zero Gravity|Кузов/свет
+1059|Звонок|Phone Call|Телефон
+1060|Звонок|Phone Call|Телефон
+1061|Звонок|Phone Call|Телефон
+1063|Звонок|Phone Call|Телефон
+1064|Звонок с точка|Phone Call With Poi|Телефон
+1065|Звонок|Phone Call Ctrl|Телефон
+1066|Звонок настройка оповещение|Phone Call Setting Announce|Телефон
+1067|Звонок|Phone Call|Телефон
+1068|Климат режим циркуляции воздуха|Ac Temperature Air Circulation Set Mode|Климат
+1069|Климат обогрев стёкол|Ac Defrost Ctrl|Климат
+1070|Климат обогрев стёкол|Ac Defrost Ctrl|Климат
+1071|Климат направление обдува|Ac Fan Wind Direction|Климат
+1072|Климат режим климата|Ac Ctrl Mode|Климат
+1073|Климат режим климата|Ac Ctrl Mode|Климат
+1074|Климат (вкл/выкл)|Ac Ctrl|Климат
+1075|Климат (вкл/выкл)|Ac Ctrl|Климат
+1076|Климат ароматизатор|Ac Fragrance Ctrl|Климат
+1077|Климат ароматизатор|Ac Fragrance Ctrl|Климат
+1078|Климат смена аромата|Ac Fragrance Change Smell|Климат
+1087|Тембр регулировка|Media Timbre Adjust|Медиа
+1089|Режим установка|Media Mode Set|Медиа
+1090|Текст песни показ|Media Lyrics Show|Медиа
+1091|Избранное воспроизведение|Media Favorites Play|Медиа
+1092|Воспроизведение|Media Play Ctrl|Медиа
+1094|Боковые зеркала|Vehicle Ctrl Rear Mirror Side Mirror|Кузов/свет
+1095|Боковые зеркала|Vehicle Ctrl Rear Mirror Side Mirror|Кузов/свет
+1097|Багажник|Vehicle Ctrl Back Door|Кузов/свет
+1098|Багажник|Vehicle Ctrl Back Door|Кузов/свет
+1099|Макс. открытие багажника|Vehicle Ctrl Back Door Max Opening|Кузов/свет
+1100|Автозапирание в движении|Vehicle Ctrl Door Lock Auto Lock Driving|Кузов/свет
+1101|Автозапирание в движении|Vehicle Ctrl Door Lock Auto Lock Driving|Кузов/свет
+1106|Регулировка термобокса|Vehicle Ctrl Thermostatic Box Adjust|Кузов/свет
+1108|Приложение|App Ctrl|Прочее
+1109|Шторка крыши|Vehicle Ctrl Sunshade Adjust|Кузов/свет
+1110|Шторка крыши|Vehicle Ctrl Sunshade Adjust|Кузов/свет
+1112|Привычки энергия рекуперация уровень регулировка|Vehicle Drive Driving Habits Energy Recycle Level Adjust|Вождение
+1113|Спойлер|Vehicle Ctrl Tail Wing|Кузов/свет
+1114|Спойлер|Vehicle Ctrl Tail Wing|Кузов/свет
+1116|Регулировка спойлера|Vehicle Ctrl Tail Wing Adjust|Кузов/свет
+1117|Привычки склон спуск|Vehicle Drive Driving Habits Hill Descent|Вождение
+1118|Привычки склон спуск|Vehicle Drive Driving Habits Hill Descent|Вождение
+1119|Привычки стабилизация управление|Vehicle Drive Driving Habits Stability Control|Вождение
+1120|Привычки стабилизация управление|Vehicle Drive Driving Habits Stability Control|Вождение
+1123|Беспроводная зарядка|Vehicle Ctrl Wireless Charging|Кузов/свет
+1124|Беспроводная зарядка|Vehicle Ctrl Wireless Charging|Кузов/свет
+1125|Зарядка настройка расписание|Energy Charging Setting Booking|Зарядка
+1126|Сценарий|Vehicle Scenario Ctrl|Авто
+1127|Сценарий|Vehicle Scenario Ctrl|Авто
+1128|Показ настройка расход способ|Energy Show Setting Consumption Method|Зарядка
+1129|Показ настройка экран способ|Energy Show Setting Display Method|Зарядка
+1130|Запрос общий пробег|Vehicle Icar Query Total Mileage|Авто
+1131|Запрос ТО|Vehicle Icar Query Maintenance|Авто
+1134|Запрос энергия расход|Vehicle Icar Query Energy Consumption|Авто
+1135|Запрос вождение время|Vehicle Icar Query Driving Time|Авто
+1136|Запрос шины давление|Vehicle Icar Query Tire Pressure|Авто
+1139|Wi-Fi|Vehicle Network Wifi Ctrl|Авто
+1140|Wi-Fi|Vehicle Network Wifi Ctrl|Авто
+1141|Сотовая точка доступа|Vehicle Network Cellular Ctrl Hotspot|Авто
+1142|Сотовая точка доступа|Vehicle Network Cellular Ctrl Hotspot|Авто
+1143|Bluetooth|Vehicle Network Bluetooth Ctrl|Авто
+1144|Bluetooth|Vehicle Network Bluetooth Ctrl|Авто
+1145|Bluetooth подключение|Vehicle Network Bluetooth Connection Ctrl|Авто
+1146|Сценарий время регулировка|Vehicle Scenario Ctrl Time Adjust|Авто
+1147|Сценарий время регулировка|Vehicle Scenario Ctrl Time Adjust|Авто
+1148|Авторазблокировка на парковке|Vehicle Ctrl Door Lock Auto Unlock Parking|Кузов/свет
+1149|Авторазблокировка на парковке|Vehicle Ctrl Door Lock Auto Unlock Parking|Кузов/свет
+1150|Привычки вождение режим|Vehicle Drive Driving Habits Driving Mode|Вождение
+1151|Привычки руль ассистент|Vehicle Drive Driving Habits Steering Assist|Вождение
+1155|Мониторинг лицо распознавание|Vehicle Cabin Monitoring Face Recognition Ctrl|Салон
+1156|Мониторинг лицо распознавание|Vehicle Cabin Monitoring Face Recognition Ctrl|Салон
+1161|HUD|Vehicle Display Ctrl Hud|Экран/HUD
+1162|HUD|Vehicle Display Ctrl Hud|Экран/HUD
+1165|Выключить экран|Vehicle Display Ctrl Screen Off|Экран/HUD
+1166|Включить экран|Vehicle Display Ctrl Screen On|Экран/HUD
+1167|Разложить экран|Vehicle Display Ctrl Screen Unfold|Экран/HUD
+1168|Сложить экран|Vehicle Display Ctrl Screen Fold|Экран/HUD
+1170|Очистка режим|Vehicle Display Ctrl Clean Mode|Экран/HUD
+1174|Безопасность спасение режим|Vehicle Drive Driving Safety Rescue Mode|Вождение
+1175|Звук ближний скорость шум|Vehicle Audio Beep Low Speed Noise Ctrl|Звук
+1176|Звук ближний скорость шум|Vehicle Audio Beep Low Speed Noise Ctrl|Звук
+1177|Звук касание звук|Vehicle Audio Beep Touch Sound Ctrl|Звук
+1178|Звук касание звук|Vehicle Audio Beep Touch Sound Ctrl|Звук
+1184|Громкость регулировка|Vehicle Audio Volume Adjust|Звук
+1186|Громкость регулировка|Vehicle Audio Volume Adjust|Звук
+1188|Громкость без звука|Vehicle Audio Volume Mute|Звук
+1189|Громкость без звука|Vehicle Audio Volume Mute|Звук
+1190|Ассистент пробуждение зона замок|Vehicle Cabin Assistant Wakeup Zone Lock Ctrl|Салон
+1191|Ассистент пробуждение зона замок|Vehicle Cabin Assistant Wakeup Zone Lock Ctrl|Салон
+1193|Ассистент диалог непрерывная диалог|Vehicle Cabin Assistant Dialog Continuous Dialog|Салон
+1194|Ассистент диалог непрерывная диалог|Vehicle Cabin Assistant Dialog Continuous Dialog|Салон
+1195|Ассистент пробуждение пробуждение свободный|Vehicle Cabin Assistant Wakeup Wakeup Free Ctrl|Салон
+1196|Ассистент пробуждение пробуждение свободный|Vehicle Cabin Assistant Wakeup Wakeup Free Ctrl|Салон
+1204|Не определено|Undefined|Прочее
+1205|Пункт назначения через удалить|Navi Dest Via Remove|Навигация
+1206|Пункт назначения через добавить|Navi Dest Via Add|Навигация
+1207|Пункт назначения поехать пользователь точка|Navi Dest Go User Poi|Навигация
+1208|Пункт назначения поиск|Navi Dest Search|Навигация
+1209|Пункт назначения поиск|Navi Dest Search|Навигация
+1210|Музыка список воспроизведение|Media Music List Play|Медиа
+1211|Избранное|Media Favorites Ctrl|Медиа
+1212|Устройство воспроизведение|Media Device Play|Медиа
+1213|Устройство воспроизведение|Media Device Play|Медиа
+1214|Подписка|Media Subscription Ctrl|Медиа
+1216|Текст песни регулировка|Media Lyrics Adjust|Медиа
+1218|Избранное|Media Favorites Ctrl|Медиа
+1219|Подписка|Media Subscription Ctrl|Медиа
+1220|Программа воспроизведение|Media Programme Play|Медиа
+1224|Цвет подсветки салона|Vehicle Ctrl Atmosphere Light Color Adjust|Кузов/свет
+1225|Подсветка кнопок|Vehicle Ctrl Button Backlight Adjust|Кузов/свет
+1227|Стоп регулировки сиденья|Vehicle Ctrl Seat Position Adjust Stop|Кузов/свет
+1229|Стоп наклона спинки|Vehicle Ctrl Seat Back Adjust Stop|Кузов/свет
+1231|Стоп регулировки сиденья|Vehicle Ctrl Seat Position Adjust Stop|Кузов/свет
+1232|Вентиляция сиденья|Vehicle Ctrl Seat Ventilation|Кузов/свет
+1233|Вентиляция сиденья|Vehicle Ctrl Seat Ventilation|Кузов/свет
+1236|Подогрев сиденья|Vehicle Ctrl Seat Heating|Кузов/свет
+1237|Подогрев сиденья|Vehicle Ctrl Seat Heating|Кузов/свет
+1238|Массаж сиденья|Vehicle Ctrl Seat Massage|Кузов/свет
+1239|Массаж сиденья|Vehicle Ctrl Seat Massage|Кузов/свет
+1241|Регулировка зеркал|Vehicle Ctrl Rear Mirror Adjust|Кузов/свет
+1244|Режим HUD|Vehicle Display Hud Mode Adjust|Экран/HUD
+1245|Яркость регулировка|Vehicle Display Ctrl Brightness Adjust|Экран/HUD
+1246|Климат интенсивность аромата|Ac Fragrance Adjust|Климат
+1247|Климат температура|Ac Temperature Adjust|Климат
+1248|Климат сила обдува|Ac Fan Wind Scale|Климат
+1249|Запрос|Weather Query|Погода
+1250|Запрос температура|Weather Query Temperature|Погода
+1251|Запрос совет|Weather Query Suggestion|Погода
+1255|Запрос воздух|Weather Query Air|Погода
+1263|Окна|Vehicle Ctrl Window|Кузов/свет
+1264|Окна|Vehicle Ctrl Window|Кузов/свет
+1265|Окна|Vehicle Ctrl Window|Кузов/свет
+1266|Окна|Vehicle Ctrl Window|Кузов/свет
+1272|Исключить|Media Exclude|Медиа
+1273|Климат синхронизация зон климата|Ac Temperature Zone Sync Ctrl|Климат
+1274|Климат циркуляция воздуха|Ac Temperature Air Circulation Ctrl|Климат
+1275|Климат циркуляция воздуха|Ac Temperature Air Circulation Ctrl|Климат
+1276|Климат температура|Ac Temperature Adjust|Климат
+1278|Климат сила обдува|Ac Fan Wind Scale|Климат
+1280|Климат синхронизация зон климата|Ac Temperature Zone Sync Ctrl|Климат
+1281|Детский замок|Vehicle Ctrl Door Lock Child Lock|Кузов/свет
+1282|Детский замок|Vehicle Ctrl Door Lock Child Lock|Кузов/свет
+1296|Автояркость плафонов|Vehicle Ctrl Reading Light Auto Adjust|Кузов/свет
+1297|Подсветка кнопок|Vehicle Ctrl Button Backlight Adjust|Кузов/свет
+1300|Восстановить положение сиденья|Vehicle Ctrl Seat Position Restore|Кузов/свет
+1305|Приложение|App Ctrl|Прочее
+1306|Шторка крыши|Vehicle Ctrl Sunshade Adjust|Кузов/свет
+1307|Обогрев руля|Vehicle Ctrl Steering Wheel Heating|Кузов/свет
+1308|Обогрев руля|Vehicle Ctrl Steering Wheel Heating|Кузов/свет
+1309|Назначение кнопок руля|Vehicle Ctrl Steering Wheel Button Mapping|Кузов/свет
+1312|Безопасность спасение режим|Vehicle Drive Driving Safety Rescue Mode|Вождение
+1315|Зарядка настройка Charge лимит|Energy Charging Setting Charge Limit|Зарядка
+1319|Безопасность поиск авто настройка|Vehicle Drive Driving Safety Find Car Setting|Вождение
+1320|Безопасность вождение видео|Vehicle Drive Driving Safety Driving Video|Вождение
+1321|Безопасность вождение видео|Vehicle Drive Driving Safety Driving Video|Вождение
+1322|Подсветка «проводи домой»|Vehicle Ctrl Headlight Follow Home Light Adjust|Кузов/свет
+1323|Ассистент диалог диалект распознавание|Vehicle Cabin Assistant Dialog Dialect Recognition|Салон
+1324|Ассистент пробуждение пользовательский слова|Vehicle Cabin Assistant Wakeup Custom Words|Салон
+1325|Ассистент оповещение ответ текст|Vehicle Cabin Assistant Announce Reply Text Ctrl|Салон
+1338|Громкость громкость On скорость|Vehicle Audio Volume Volume On Speed Ctrl|Звук
+1339|Громкость громкость On скорость|Vehicle Audio Volume Volume On Speed Ctrl|Звук
+1341|Эффект звук сцена|Vehicle Audio Effect Sound Field|Звук
+1342|Эффект пресет режим|Vehicle Audio Effect Preset Mode|Звук
+1343|Эффект эквалайзер режим|Vehicle Audio Effect Eq Mode|Звук
+1344|Эффект ASD звук настройка|Vehicle Audio Effect Asd Sound Setting|Звук
+1345|Звук ближний скорость шум|Vehicle Audio Beep Low Speed Noise|Звук
+1346|Формат времени|Vehicle Display Preference Time Format|Экран/HUD
+1347|Авто яркость|Vehicle Display Ctrl Auto Brightness|Экран/HUD
+1348|Авто яркость|Vehicle Display Ctrl Auto Brightness|Экран/HUD
+1349|Звонок настройка контакты синхронизация|Phone Call Setting Contact Sync Ctrl|Телефон
+1350|Звонок настройка контакты синхронизация|Phone Call Setting Contact Sync Ctrl|Телефон
+1351|Шторка крыши|Vehicle Ctrl Sunshade Adjust|Кузов/свет
+1352|Автояркость плафонов|Vehicle Ctrl Reading Light Auto Adjust|Кузов/свет
+1356|ИИ мультимодальное внешнее распознавание|Llm Multimodal External Recognition|Прочее
+1357|ИИ рекомендация ИИ новости|Llm Recommend Ai News|Прочее
+1360|Обогрев зеркал|Vehicle Ctrl Rear Mirror Heating|Кузов/свет
+1361|Обогрев зеркал|Vehicle Ctrl Rear Mirror Heating|Кузов/свет
+1363|Стоп шторки|Vehicle Ctrl Sunshade Adjust Stop|Кузов/свет
+1366|Порт топливо лючок|Vehicle Ctrl Energy Port Fuel Cover|Кузов/свет
+1372|Яркость HUD|Vehicle Display Hud Light Adjust|Экран/HUD
+1375|Яркость HUD|Vehicle Display Hud Light Adjust|Экран/HUD
+1376|Высота HUD|Vehicle Display Hud Height Adjust|Экран/HUD
+1379|Высота HUD|Vehicle Display Hud Height Adjust|Экран/HUD
+1382|Регулировка ближнего света|Vehicle Ctrl Low Beam Light Adjust|Кузов/свет
+1383|Регулировка ближнего света|Vehicle Ctrl Low Beam Light Adjust|Кузов/свет
+1385|Яркость подсветки салона|Vehicle Ctrl Atmosphere Light Light Adjust|Кузов/свет
+1386|Яркость подсветки салона|Vehicle Ctrl Atmosphere Light Light Adjust|Кузов/свет
+1387|Настройка массажа|Vehicle Ctrl Seat Massage Adjust|Кузов/свет
+1388|Настройка массажа|Vehicle Ctrl Seat Massage Adjust|Кузов/свет
+1389|Настройка массажа|Vehicle Ctrl Seat Massage Adjust|Кузов/свет
+1390|Сценарий пользовательский|Vehicle Scenario Ctrl Custom|Авто
+1393|Уровень подогрева сиденья|Vehicle Ctrl Seat Heating Adjust|Кузов/свет
+1394|Уровень подогрева сиденья|Vehicle Ctrl Seat Heating Adjust|Кузов/свет
+1395|Ассистент пробуждение пользовательский слова|Vehicle Cabin Assistant Wakeup Custom Words|Салон
+1396|Уровень вентиляции сиденья|Vehicle Ctrl Seat Ventilation Adjust|Кузов/свет
+1397|Уровень вентиляции сиденья|Vehicle Ctrl Seat Ventilation Adjust|Кузов/свет
+1398|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1399|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1400|Наклон спинки|Vehicle Ctrl Seat Back Adjust|Кузов/свет
+1401|Наклон спинки|Vehicle Ctrl Seat Back Adjust|Кузов/свет
+1402|Ассистент оповещение смена голос|Vehicle Cabin Assistant Announce Change Voice|Салон
+1403|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1404|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1407|Wi-Fi подключение|Vehicle Network Wifi Connection Ctrl|Авто
+1415|Звонок настройка правка|Phone Call Setting Edit|Телефон
+1416|Очистка режим|Vehicle Display Ctrl Clean Mode|Экран/HUD
+1417|Яркость регулировка|Vehicle Display Ctrl Brightness Adjust|Экран/HUD
+1418|Развернуть регулировка|Vehicle Display Ctrl Expand Adjust|Экран/HUD
+1419|Развернуть регулировка|Vehicle Display Ctrl Expand Adjust|Экран/HUD
+1420|Свернуть регулировка|Vehicle Display Ctrl Collapse Adjust|Экран/HUD
+1421|Свернуть регулировка|Vehicle Display Ctrl Collapse Adjust|Экран/HUD
+1422|Климат интенсивность аромата|Ac Fragrance Adjust|Климат
+1425|Климат обогрев стёкол|Ac Defrost Ctrl|Климат
+1426|Климат обогрев стёкол|Ac Defrost Ctrl|Климат
+1429|Климат дефлекторы|Ac Fan Air Vent Ctrl|Климат
+1430|Климат дефлекторы|Ac Fan Air Vent Ctrl|Климат
+1436|Регулировка|Common Adjust|Общие
+1437|Переключение|Common Shift|Общие
+1438|CommonCtrl|Common Ctrl|Общие
+1439|Сортировка|Common Sort|Общие
+1440|Страница прокрутка|Common Page Roll|Общие
+1441|Страница выбор|Common Page Select|Общие
+1445|Перемотка регулировка|Media Progress Adjust|Медиа
+1446|Перемотка регулировка|Media Progress Adjust|Медиа
+1447|Скорость регулировка|Media Speed Adjust|Медиа
+1448|Скорость регулировка|Media Speed Adjust|Медиа
+1449|Аккаунт вход|Media Account Log|Медиа
+1450|Аккаунт вход|Media Account Log|Медиа
+1454|Режим регулировка|Common Mode Adjust|Общие
+1455|Выбор|Common Selection|Общие
+1456|Воспроизведение|Media Play|Медиа
+1458|Запрос воздух качество|Vehicle Icar Query Air Quality|Авто
+1461|Ассистент введение|Common Assistant Intro|Общие
+1465|Фото салона|Vehicle Ctrl Camera Take Photo|Кузов/свет
+1466|Запись видео салона|Vehicle Ctrl Camera Record Video|Кузов/свет
+1467|Запись видео салона|Vehicle Ctrl Camera Record Video|Кузов/свет
+1470|Запись звука регистратора|Vehicle Ctrl Dvr Record Voice|Кузов/свет
+1471|Запись звука регистратора|Vehicle Ctrl Dvr Record Voice|Кузов/свет
+1472|Экстренная запись регистратора|Vehicle Ctrl Dvr Record Video Emergency|Кузов/свет
+1474|Стеклоочистители|Vehicle Ctrl Wiper|Кузов/свет
+1476|Скорость стеклоочистителей|Vehicle Ctrl Wiper Speed Adjust|Кузов/свет
+1477|Сервисный режим щёток|Vehicle Ctrl Wiper Repair Mode|Кузов/свет
+1478|Сервисный режим щёток|Vehicle Ctrl Wiper Repair Mode|Кузов/свет
+1480|Одиночный взмах щёток|Vehicle Ctrl Wiper Single Sweep|Кузов/свет
+1481|ИИ рекомендация точка|Llm Recommend Poi|Прочее
+1482|Ассистент диалог подколы|Vehicle Cabin Assistant Dialog Roast|Салон
+1485|Перчаточный ящик|Vehicle Ctrl Glove Box|Кузов/свет
+1486|Перчаточный ящик|Vehicle Ctrl Glove Box|Кузов/свет
+1487|Лёгкий вход|Vehicle Ctrl Seat Position Convenient Access|Кузов/свет
+1488|Лёгкий вход|Vehicle Ctrl Seat Position Convenient Access|Кузов/свет
+1489|Громкость запрос|Vehicle Audio Volume Query|Звук
+1490|Закрытие окон при уходе|Vehicle Ctrl Door Lock Lock Windows Away|Кузов/свет
+1491|Закрытие окон при уходе|Vehicle Ctrl Door Lock Lock Windows Away|Кузов/свет
+1492|Зарядка запрос|Energy Charging Query|Зарядка
+1493|Зарядка запрос|Energy Charging Query|Зарядка
+1494|Зарядка запрос|Energy Charging Query|Зарядка
+1495|Зарядка настройка Charge ток|Energy Charging Setting Charge Current|Зарядка
+1496|Зарядка|Energy Charging Ctrl|Зарядка
+1497|Зарядка|Energy Charging Ctrl|Зарядка
+1498|Зарядка|Energy Charging Ctrl|Зарядка
+1499|Зарядка|Energy Charging Ctrl|Зарядка
+1515|Привычки экстренное полоса удержание|Vehicle Drive Driving Habits Emergency Lane Hold|Вождение
+1516|Привычки экстренное полоса удержание|Vehicle Drive Driving Habits Emergency Lane Hold|Вождение
+1517|Привычки руль панорамный вид|Vehicle Drive Driving Habits Steering Panoramic View|Вождение
+1518|Привычки руль панорамный вид|Vehicle Drive Driving Habits Steering Panoramic View|Вождение
+1519|Батарея|Vehicle Energy Battery Ctrl|Авто
+1520|Батарея|Vehicle Energy Battery Ctrl|Авто
+1521|Привычки авто экстренное торможение|Vehicle Drive Driving Habits Auto Emergency Braking|Вождение
+1522|Привычки авто экстренное торможение|Vehicle Drive Driving Habits Auto Emergency Braking|Вождение
+1525|Привычки скорость предупреждение|Vehicle Drive Driving Habits Speed Warning|Вождение
+1526|Привычки скорость предупреждение|Vehicle Drive Driving Habits Speed Warning|Вождение
+1531|Привычки новичок парковка ассистент|Vehicle Drive Driving Habits Newcomer Parking Assist|Вождение
+1532|Привычки новичок парковка ассистент|Vehicle Drive Driving Habits Newcomer Parking Assist|Вождение
+1533|Батарея|Vehicle Energy Battery Ctrl|Авто
+1534|Батарея|Vehicle Energy Battery Ctrl|Авто
+1535|Фары-приветствие|Vehicle Ctrl Headlight Welcome Light|Кузов/свет
+1536|Фары-приветствие|Vehicle Ctrl Headlight Welcome Light|Кузов/свет
+1541|Автоскладывание зеркал|Vehicle Ctrl Rear Mirror Auto Fold|Кузов/свет
+1542|Автоскладывание зеркал|Vehicle Ctrl Rear Mirror Auto Fold|Кузов/свет
+1543|Привычки помощь зеркалами при парковке|Vehicle Drive Driving Habits Rear Mirror Assist|Вождение
+1544|Привычки помощь зеркалами при парковке|Vehicle Drive Driving Habits Rear Mirror Assist|Вождение
+1545|Управление экраном|Vehicle Display Infotainment Screen Ctrl|Экран/HUD
+1546|Управление экраном|Vehicle Display Infotainment Screen Ctrl|Экран/HUD
+1549|Привычки заднее столкновение предупреждение|Vehicle Drive Driving Habits Rear Collision Warning|Вождение
+1550|Привычки заднее столкновение предупреждение|Vehicle Drive Driving Habits Rear Collision Warning|Вождение
+1551|Привычки вождение инструктор|Vehicle Drive Driving Habits Driving Coach|Вождение
+1552|Привычки вождение инструктор|Vehicle Drive Driving Habits Driving Coach|Вождение
+1553|Быстрые настройка|Vehicle Display Ctrl Quick Setting|Экран/HUD
+1554|Быстрые настройка|Vehicle Display Ctrl Quick Setting|Экран/HUD
+1563|Предупреждение об открытии дверей|Vehicle Ctrl Open Warning|Кузов/свет
+1564|Настройка предупреждения об открытии|Vehicle Ctrl Open Warning Setting|Кузов/свет
+1565|Способ разблокировки|Vehicle Ctrl Unlock Method|Кузов/свет
+1569|Стоп регулировки багажника|Vehicle Ctrl Back Door Adjust Stop|Кузов/свет
+1570|Сотовая запрос|Vehicle Network Cellular Query|Авто
+1573|ИИ рисование изображение|Llm Draw Image|Прочее
+1580|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1581|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1582|Стоп регулировки сиденья|Vehicle Ctrl Seat Position Adjust Stop|Кузов/свет
+1587|Привычки полоса выход режим|Vehicle Drive Driving Habits Lane Departure Mode|Вождение
+1601|Климат циркуляция воздуха|Ac Temperature Air Circulation Ctrl|Климат
+1602|Климат циркуляция воздуха|Ac Temperature Air Circulation Ctrl|Климат
+1603|Настройка педали тормоза|Vehicle Ctrl Brake Pedal Setting|Кузов/свет
+1604|Привычки Forward столкновение предупреждение настройка|Vehicle Drive Driving Habits Forward Collision Warning Setting|Вождение
+1612|Фон режим регулировка|Vehicle Display Ctrl Background Mode Adjust|Экран/HUD
+1613|Батарея управление настройка|Vehicle Energy Battery Management Setting|Авто
+1615|Показ настройка статистика способ|Energy Show Setting Statistical Method|Зарядка
+1618|Видео качество регулировка|Media Video Definition Adjust|Медиа
+1619|Видео качество регулировка|Media Video Definition Adjust|Медиа
+1625|Видео воспроизведение|Media Video Play|Медиа
+1627|Воспроизведение|Media Play|Медиа
+1628|Батарея питание Off|Vehicle Energy Battery Power Off|Авто
+1632|Стиль габаритных огней|Vehicle Ctrl Position Light Style Adjust|Кузов/свет
+1633|Привычки задний ход боковой ассистент настройка|Vehicle Drive Driving Habits Reverse Lateral Assist Setting|Вождение
+1634|Ассистент выход|Common Assistant Exit|Общие
+1636|Угол регулировка|Vehicle Display Ctrl Angle Adjust|Экран/HUD
+1637|Угол регулировка|Vehicle Display Ctrl Angle Adjust|Экран/HUD
+1640|Детская блокировка экрана|Vehicle Display Infotainment Screen Child Lock Ctrl|Экран/HUD
+1641|Детская блокировка экрана|Vehicle Display Infotainment Screen Child Lock Ctrl|Экран/HUD
+1644|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1645|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1646|Стоп регулировки сиденья|Vehicle Ctrl Seat Position Adjust Stop|Кузов/свет
+1652|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1653|Регулировка положения сиденья|Vehicle Ctrl Seat Position Adjust|Кузов/свет
+1654|Стоп регулировки сиденья|Vehicle Ctrl Seat Position Adjust Stop|Кузов/свет
+1655|Стоп регулировки сиденья|Vehicle Ctrl Seat Position Adjust Stop|Кузов/свет
+1656|Привычки Acceleration режим настройка|Vehicle Drive Driving Habits Acceleration Mode Setting|Вождение
+1657|Динамик|Vehicle Audio Speaker Ctrl|Звук
+1658|Динамик|Vehicle Audio Speaker Ctrl|Звук
+1659|Динамик настройка|Vehicle Audio Speaker Setting|Звук
+1663|Ассистент оповещение повтор|Vehicle Cabin Assistant Announce Repeat|Салон
+1664|Ассистент оповещение стоп|Vehicle Cabin Assistant Announce Stop|Салон
+1668|ИИ авто руководство авто мастер|Llm Vehicle Guide Vehicle Master|Прочее
+1685|Климат авторежим аромата|Ac Fragrance Auto Mode Ctrl|Климат
+1686|Климат авторежим аромата|Ac Fragrance Auto Mode Ctrl|Климат
+1919|Функция Not поддерживается|Common Func Not Supported|Общие
+1961|Регулировка термобокса|Vehicle Ctrl Thermostatic Box Adjust|Кузов/свет
+1963|Температура термобокса|Vehicle Ctrl Thermostatic Box Temperature Adjust|Кузов/свет
+1975|Запрос проверка|Weather Query Check|Погода
+2232|Пробуждение слово|Dialogue Wakeup Word|Диалог
+2238|Ассистент пробуждение|Vehicle Cabin Assistant Wakeup Ctrl|Салон
+2239|Ассистент пробуждение|Vehicle Cabin Assistant Wakeup Ctrl|Салон
+2351|Показ настройка энергия расход график режим|Energy Show Setting Energy Consumption Curve Mode|Зарядка
+2352|Зарядка|Energy Charging Ctrl|Зарядка
+2353|Зарядка|Energy Charging Ctrl|Зарядка
+2354|Зарядка|Energy Charging Ctrl|Зарядка
+2355|Зарядка|Energy Charging Ctrl|Зарядка
+2356|Зарядка|Energy Charging Ctrl|Зарядка
+2358|Зарядка|Energy Charging Ctrl|Зарядка
+2359|Зарядка|Energy Charging Ctrl|Зарядка
+2360|Зарядка|Energy Charging Ctrl|Зарядка
+2367|Зарядка|Energy Charging Ctrl|Зарядка
+2368|Зарядка|Energy Charging Ctrl|Зарядка
+2371|Подход со смарт-ключом|Vehicle Ctrl Door Lock Smart Key Proximity|Кузов/свет
+2372|Подход со смарт-ключом|Vehicle Ctrl Door Lock Smart Key Proximity|Кузов/свет
+2373|Подход с Bluetooth-ключом|Vehicle Ctrl Door Lock Bluetooth Key Proximity|Кузов/свет
+2374|Подход с Bluetooth-ключом|Vehicle Ctrl Door Lock Bluetooth Key Proximity|Кузов/свет
+2392|Открыть дверь нижнее громкость|Vehicle Audio Open Door Lower Volume Ctrl|Звук
+2393|Открыть дверь нижнее громкость|Vehicle Audio Open Door Lower Volume Ctrl|Звук
+2394|Звук запирание звук|Vehicle Audio Beep Latching Sound Ctrl|Звук
+2395|Звук запирание звук|Vehicle Audio Beep Latching Sound Ctrl|Звук
+2396|Подголовник навигация оповещение|Vehicle Audio Headrest Navigation Broadcast Ctrl|Звук
+2400|Подголовник навигация оповещение|Vehicle Audio Headrest Navigation Broadcast Ctrl|Звук
+2402|Подголовник Bluetooth связь|Vehicle Audio Headrest Bluetooth Communication Ctrl|Звук
+2403|Подголовник Bluetooth связь|Vehicle Audio Headrest Bluetooth Communication Ctrl|Звук
+2404|Дыхание подсветки Yingxing|Vehicle Ctrl Yingxing Breathing Light|Кузов/свет
+2405|Дыхание подсветки Yingxing|Vehicle Ctrl Yingxing Breathing Light|Кузов/свет
+2409|Спойлер-приветствие|Vehicle Ctrl Tail Wing Welcome|Кузов/свет
+2410|Спойлер-приветствие|Vehicle Ctrl Tail Wing Welcome|Кузов/свет
+2412|Вежливый свет|Vehicle Ctrl Light Comity|Кузов/свет
+2413|Вежливый свет|Vehicle Ctrl Light Comity|Кузов/свет
+2416|Подсветка логотипа|Vehicle Ctrl Logo Light|Кузов/свет
+2417|Задержка выключения фар|Vehicle Ctrl Headlight Delay Adjust|Кузов/свет
+2418|Чувствительность датчика дождя|Vehicle Ctrl Wiper Sensitivity Adjust|Кузов/свет
+2424|Привычки|Vehicle Drive Driving Habits Ctrl|Вождение
+2425|Привычки|Vehicle Drive Driving Habits Ctrl|Вождение
+2426|Рабочий стол вид регулировка|Vehicle Display Ctrl Desktop View Adjust|Экран/HUD
+2429|Стеклоочистители|Vehicle Ctrl Wiper|Кузов/свет
+2430|Омыватель|Vehicle Ctrl Wiper Cleaning|Кузов/свет
+2431|Омыватель|Vehicle Ctrl Wiper Cleaning|Кузов/свет
+2437|Привычки ближний скорость экстренное торможение|Vehicle Drive Driving Habits Low Speed Emergency Braking|Вождение
+2438|Зарядка|Energy Charging Ctrl|Зарядка
+2439|Зарядка|Energy Charging Ctrl|Зарядка
+2440|3D-сцена на HUD|Vehicle Display Hud Scenario Reconstitution Display Adjust|Экран/HUD
+2441|Автовысота HUD|Vehicle Display Ctrl Hud Auto Height|Экран/HUD
+2442|Автовысота HUD|Vehicle Display Ctrl Hud Auto Height|Экран/HUD
+2453|Привычки ближний скорость экстренное торможение|Vehicle Drive Driving Habits Low Speed Emergency Braking|Вождение
+2464|Запас хода на HUD|Vehicle Display Hud Total Range Adjust|Экран/HUD
+2467|Привычки|Vehicle Drive Driving Habits Ctrl|Вождение
+2469|Привычки|Vehicle Drive Driving Habits Ctrl|Вождение
+2477|Безопасность сиденье ремень напоминание предупреждение|Vehicle Drive Driving Safety Seat Belt Reminder Warning|Вождение
+2478|Безопасность сиденье ремень напоминание предупреждение|Vehicle Drive Driving Safety Seat Belt Reminder Warning|Вождение
+2479|Безопасность сиденье ремень вождение ассистент натяжение|Vehicle Drive Driving Safety Seat Belt Driving Assist Tightening|Вождение
+2480|Безопасность сиденье ремень вождение ассистент натяжение|Vehicle Drive Driving Safety Seat Belt Driving Assist Tightening|Вождение
+2481|Безопасность сиденье ремень ассистент втягивание|Vehicle Drive Driving Safety Seat Belt Assist Retraction|Вождение
+2482|Безопасность сиденье ремень ассистент втягивание|Vehicle Drive Driving Safety Seat Belt Assist Retraction|Вождение
+2485|Привычки|Vehicle Drive Driving Habits Ctrl|Вождение
+2486|Безопасность|Vehicle Drive Driving Safety Ctrl|Вождение
+2487|Безопасность|Vehicle Drive Driving Safety Ctrl|Вождение
+2488|Привычки|Vehicle Drive Driving Habits Ctrl|Вождение
+2517|Климат режим климата|Ac Ctrl Mode|Климат
+2518|Климат режим климата|Ac Ctrl Mode|Климат
+2519|Климат режим климата|Ac Ctrl Mode|Климат
+2520|Климат режим климата|Ac Ctrl Mode|Климат
+2521|Климат авто сила обдува|Ac Fan Auto Wind Scale|Климат
+2526|Подсветка логотипа|Vehicle Ctrl Logo Light|Кузов/свет
+2592|Климат режим обдува|Ac Fan Air Circulation Blowing Mode|Климат
+2652|Магазин покупка товары|System Market Purchase Goods|Система
+2765|Память сиденья|Vehicle Ctrl Seat Position Memory|Кузов/свет
+2777|Чувствительность датчика дождя|Vehicle Ctrl Wiper Sensitivity Adjust|Кузов/свет
+2780|Экран калибровка|Vehicle Display Ctrl Screen Calibration|Экран/HUD
+2781|ИИ режим|Vehicle Display Ctrl Ai Mode|Экран/HUD
+2782|ИИ режим|Vehicle Display Ctrl Ai Mode|Экран/HUD
+2784|Угол регулировка|Vehicle Display Ctrl Angle Adjust|Экран/HUD
+2798|Данные на HUD|Vehicle Display Hud Information Display Adjust|Экран/HUD
+2799|Данные на HUD|Vehicle Display Hud Information Display Adjust|Экран/HUD
+2804|Монитор монитор система|Vehicle Cabin Monitor Monitor System Ctrl|Салон
+2805|Монитор монитор система|Vehicle Cabin Monitor Monitor System Ctrl|Салон
+2807|Запрос проверка|Weather Query Check|Погода
+2809|Запрос проверка|Weather Query Check|Погода
+2810|Запрос температура|Weather Query Temperature|Погода
+2811|Запрос совет|Weather Query Suggestion|Погода
+2812|Запрос воздух|Weather Query Air|Погода
+2820|Режим отклонить|Dialogue Mode Reject|Диалог
+2843|Запрос вождение расстояние|Vehicle Icar Query Driving Distance|Авто
+2844|Запрос время|Vehicle Icar Query Time|Авто
+2873|Климат режим климата|Ac Ctrl Mode|Климат
+2874|Климат режим климата|Ac Ctrl Mode|Климат
+2969|Ассистент всегда On|Vehicle Cabin Assistant Always On Ctrl|Салон
+2970|Ассистент всегда On|Vehicle Cabin Assistant Always On Ctrl|Салон
+2977|Регулировка термобокса|Vehicle Ctrl Thermostatic Box Adjust|Кузов/свет
+2983|Видео комментарии комментарии|Media Video Bullet Comments Ctrl|Медиа
+2984|Видео комментарии комментарии|Media Video Bullet Comments Ctrl|Медиа
+2991|Подписки проверка|Media Subscriptions Check|Медиа
+2994|Плавающий текст песни|Vehicle Display Preference Floating Lyrics|Экран/HUD
+2995|Плавающий текст песни|Vehicle Display Preference Floating Lyrics|Экран/HUD
+2997|Непрерывная работа термобокса|Vehicle Ctrl Thermostatic Box Continuous Operation|Кузов/свет
+2998|Непрерывная работа термобокса|Vehicle Ctrl Thermostatic Box Continuous Operation|Кузов/свет
+2999|Время работы термобокса|Vehicle Ctrl Thermostatic Box Continuous Operation Time Adjust|Кузов/свет
+3000|Интерактивный режим подсветки салона|Vehicle Ctrl Atmosphere Light Interact Mode Adjust|Кузов/свет
+3001|Интерактивный режим подсветки салона|Vehicle Ctrl Atmosphere Light Interact Mode Adjust|Кузов/свет
+3004|Звук подъёма спойлера|Vehicle Ctrl Tail Wing Elevating Sound|Кузов/свет
+3005|Звук подъёма спойлера|Vehicle Ctrl Tail Wing Elevating Sound|Кузов/свет
+3006|Подсветка решётки радиатора|Vehicle Ctrl Headlight Front Grille Light Adjust|Кузов/свет
+3007|Активное гашение гула окон|Vehicle Ctrl Window Active Wind Vibration|Кузов/свет
+3008|Активное гашение гула окон|Vehicle Ctrl Window Active Wind Vibration|Кузов/свет
+3013|Музыка видео воспроизведение|Media Music Video Play|Медиа
+3023|No интернет|Common No Internet|Общие
+3025|Не определено|Undefined|Прочее
+3026|Сценарий|Vehicle Scenario Ctrl|Авто
+3027|Сценарий|Vehicle Scenario Ctrl|Авто
+3029|ИИ чат Deepal ИИ|Llm Chat Deepal Ai|Прочее
+3032|Разделение экрана|Vehicle Display Preference Control Screen Split|Экран/HUD
+3033|Разделение экрана|Vehicle Display Preference Control Screen Split|Экран/HUD
+3034|Мгновенная мощность, %|Vehicle Display Preference Instant Power Percent|Экран/HUD
+3035|Мгновенная мощность, %|Vehicle Display Preference Instant Power Percent|Экран/HUD
+3036|Строка поиска навигации|Vehicle Display Preference Navi Search Bar|Экран/HUD
+3037|Строка поиска навигации|Vehicle Display Preference Navi Search Bar|Экран/HUD
+3041|Прочее загрузка To облако хранилище|System Other Upload To Cloud Storage|Система
+3044|Пункт назначения переключение маршрут|Navi Dest Switch Route|Навигация
+3045|Режим HUD|Vehicle Display Hud Mode Adjust|Экран/HUD
+3046|Привычки вождение режим|Vehicle Drive Driving Habits Driving Mode|Вождение
+3057|Физиотерапия сиденья|Vehicle Ctrl Seat Physiotherapy|Кузов/свет
+3058|Физиотерапия сиденья|Vehicle Ctrl Seat Physiotherapy|Кузов/свет
+3059|Настройка физиотерапии|Vehicle Ctrl Seat Physiotherapy Adjust|Кузов/свет
+3060|Ассистент запуск приветствие сообщение|Vehicle Cabin Assistant Startup Welcome Message|Салон
+3061|Ассистент запуск приветствие сообщение|Vehicle Cabin Assistant Startup Welcome Message|Салон
+3062|Режим подсветки логотипа|Vehicle Ctrl Logo Light Mode Adjust|Кузов/свет
+3063|Показ настройка заряд цель|Energy Show Setting Soc Target|Зарядка
+3064|Сценарий положение регулировка|Vehicle Scenario Position Adjust|Авто
+3065|Ассистент экран распознавание контент|Vehicle Cabin Assistant Display Recognition Content|Салон
+3066|Ассистент экран распознавание контент|Vehicle Cabin Assistant Display Recognition Content|Салон
+3067|Bluetooth|Vehicle Network Bluetooth Ctrl|Авто
+3068|Bluetooth|Vehicle Network Bluetooth Ctrl|Авто
+3069|Ассистент оповещение ответ текст|Vehicle Cabin Assistant Announce Reply Text Ctrl|Салон
+3071|Не определено|Undefined|Прочее
+3079|Эффект приветствие звук|Vehicle Audio Effect Greeting Sound|Звук
+3080|Сценарий тема регулировка|Vehicle Scenario Theme Adjust|Авто
+3081|Температура термобокса|Vehicle Ctrl Thermostatic Box Temperature Adjust|Кузов/свет
+3089|Эффект передача переключение звук|Vehicle Audio Effect Gear Shift Sound Ctrl|Звук
+3090|Эффект передача переключение звук|Vehicle Audio Effect Gear Shift Sound Ctrl|Звук
+3093|Не определено|Undefined|Прочее
+3094|Пункт назначения прямой поехать|Navi Dest Direct Go|Навигация
+3095|Настройка физиотерапии|Vehicle Ctrl Seat Physiotherapy Adjust|Кузов/свет
+3096|Режим физиотерапии сиденья|Vehicle Ctrl Seat Physiotherapy Adjust Mode|Кузов/свет
+3097|Время физиотерапии сиденья|Vehicle Ctrl Seat Physiotherapy Adjust Time|Кузов/свет
+3098|Время физиотерапии сиденья|Vehicle Ctrl Seat Physiotherapy Adjust Time|Кузов/свет
+3106|Запрос электричество расход|Vehicle Icar Query Electricity Consumption|Авто
+3107|Ассистент ИИ усиление|Vehicle Cabin Assistant Llm Enhance|Салон
+3108|Ассистент ИИ усиление|Vehicle Cabin Assistant Llm Enhance|Салон
+3109|Приложение|Media App Ctrl|Медиа
+3111|Авторежим фар|Vehicle Ctrl Headlight Auto Mode Adjust|Кузов/свет
+3112|Ассистент оповещение воздух качество оповещение|Vehicle Cabin Assistant Announce Air Quality Broadcast Ctrl|Салон
+3113|Ассистент оповещение воздух качество оповещение|Vehicle Cabin Assistant Announce Air Quality Broadcast Ctrl|Салон
+3121|Не определено|Undefined|Прочее
+3122|Не определено|Undefined|Прочее
+3123|Не определено|Undefined|Прочее

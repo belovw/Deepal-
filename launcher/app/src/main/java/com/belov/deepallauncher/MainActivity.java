@@ -132,6 +132,14 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         addControlRow(panel, "Обогрев зеркал", 1360, 1361, "Вкл", "Выкл");
         addControlRow(panel, "Обогрев руля", 1307, 1308, "Вкл", "Выкл");
 
+        Button testBtn = new Button(this);
+        testBtn.setText("Тест всех функций");
+        testBtn.setOnClickListener(v -> startActivity(new Intent(this, FunctionTestActivity.class)));
+        LinearLayout.LayoutParams tbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tbLp.topMargin = dp(16);
+        panel.addView(testBtn, tbLp);
+
         root.addView(scroll, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         setContentView(root);

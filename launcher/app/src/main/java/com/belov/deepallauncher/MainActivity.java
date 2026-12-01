@@ -46,7 +46,7 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         CAR_LABELS.put("DrivingInfo/EnginePower", "Мощность (+тяга/−рекуп.)");
         CAR_LABELS.put(CarDataReader.TOPIC_ENGINE, "ДВС (генератор)");
         CAR_LABELS.put("BodyInfo/EPB", "Ручник (EPB)");
-        CAR_LABELS.put("BodyInfo/GasDetection", "Газ-датчик (воздух салона?)");
+        CAR_LABELS.put("BodyInfo/GasDetection", "Проверка газов (прогон ДВС)");
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -201,6 +201,8 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
             shown = gearName(rawValue);
         } else if (CarDataReader.TOPIC_ENGINE.equals(topic)) {
             shown = "true".equals(rawValue) ? "работает" : "стоит";
+        } else if ("BodyInfo/GasDetection".equals(topic)) {
+            shown = "1".equals(rawValue) ? "ВКЛ" : "выкл (" + rawValue + ")";
         } else {
             shown = rawValue;
         }

@@ -44,6 +44,7 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         CAR_LABELS.put("EnergyInfo/FuelResidualRange", "Запас хода (топливо), км");
         CAR_LABELS.put("DrivingInfo/TotalDriveDistance", "Пробег, км");
         CAR_LABELS.put("DrivingInfo/EnginePower", "Мощность (+тяга/−рекуп.)");
+        CAR_LABELS.put(CarDataReader.TOPIC_ENGINE, "ДВС (генератор)");
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -193,7 +194,14 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         if (view == null) {
             return;
         }
-        final String shown = "DrivingInfo/Gear".equals(topic) ? gearName(rawValue) : rawValue;
+        final String shown;
+        if ("DrivingInfo/Gear".equals(topic)) {
+            shown = gearName(rawValue);
+        } else if (CarDataReader.TOPIC_ENGINE.equals(topic)) {
+            shown = "true".equals(rawValue) ? "работает" : "стоит";
+        } else {
+            shown = rawValue;
+        }
         final String text = CAR_LABELS.get(topic) + ": " + shown;
         ui.post(new Runnable() {
             @Override

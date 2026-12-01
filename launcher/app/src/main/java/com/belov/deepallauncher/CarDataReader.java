@@ -31,6 +31,10 @@ public class CarDataReader {
 
     private static final Pattern RECEIVE_LINE = Pattern.compile(
             "MessageProperty: receive ([^,]+), value : CarPropertyValue\\{id=(0x[0-9a-fA-F]+), .*?value=([^,]+),");
+    /** Engine (range extender) on/off flag, logged by CarPropManager.checkNap. */
+    private static final Pattern ENGINE_STS = Pattern.compile("engineSts\\s*:\\s*(true|false)");
+    /** Synthetic topic key for the engine running flag. */
+    static final String TOPIC_ENGINE = "Engine/Running";
     private static final long POLL_INTERVAL_MS = 500;
     private static final int DUMP_TAIL = 300;
 
@@ -73,10 +77,17 @@ public class CarDataReader {
                 Map<String, String> latest = new LinkedHashMap<>();
                 for (int i = start; i < dump.size(); i++) {
                     lines++;
-                    Matcher m = RECEIVE_LINE.matcher(dump.get(i));
+                    String line = dump.get(i);
+                    Matcher m = RECEIVE_LINE.matcher(line);
                     if (m.find()) {
                         matched++;
                         latest.put(m.group(1).trim(), m.group(3).trim());
+                        continue;
+                    }
+                    Matcher e = ENGINE_STS.matcher(line);
+                    if (e.find()) {
+                        matched++;
+                        latest.put(TOPIC_ENGINE, e.group(1));
                     }
                 }
                 for (Map.Entry<String, String> e : latest.entrySet()) {
@@ -113,6 +124,7 @@ public class CarDataReader {
             cmd.add(String.valueOf(tail));
         }
         cmd.add("MessageProperty:V");
+        cmd.add("CarPropManager:I");
         cmd.add("*:S");
         Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
         List<String> out = new ArrayList<>();

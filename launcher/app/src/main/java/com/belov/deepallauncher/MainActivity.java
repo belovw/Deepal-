@@ -143,6 +143,14 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         tbLp.topMargin = dp(16);
         panel.addView(testBtn, tbLp);
 
+        Button rawBtn = new Button(this);
+        rawBtn.setText("Сырые данные (все топики)");
+        rawBtn.setOnClickListener(v -> startActivity(new Intent(this, RawDataActivity.class)));
+        LinearLayout.LayoutParams rbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rbLp.topMargin = dp(8);
+        panel.addView(rawBtn, rbLp);
+
         root.addView(scroll, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         setContentView(root);

@@ -27,5 +27,10 @@
             android:name=".FunctionTestActivity"
             android:exported="false"
             android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".RawDataActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>

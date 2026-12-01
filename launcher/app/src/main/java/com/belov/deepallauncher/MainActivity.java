@@ -131,7 +131,7 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         addControlRow(panel, "Зеркала", 1094, 1095, "Разложить", "Сложить");
         addControlRow(panel, "Обогрев зеркал", 1360, 1361, "Вкл", "Выкл");
         addControlRow(panel, "Обогрев руля", 1307, 1308, "Вкл", "Выкл");
-        addParamRow(panel, "Темп. водителя", 1276,
+        addParamRow(panel, "Темп. водителя", "hvac", 1276,
                 "+°", map("position", "main_driver", "scale_offset", "temperature_up"),
                 "−°", map("position", "main_driver", "scale_offset", "temperature_down"));
 
@@ -226,8 +226,8 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         Toast.makeText(this, label + " (" + metaId + "): " + result, Toast.LENGTH_SHORT).show();
     }
 
-    /** Control row whose buttons send the same metaId with different param maps. */
-    private void addParamRow(LinearLayout panel, String label, int metaId,
+    /** Control row whose buttons send the same metaId (to a target service) with different params. */
+    private void addParamRow(LinearLayout panel, String label, String target, int metaId,
                              String aText, java.util.Map<String, String> aParams,
                              String bText, java.util.Map<String, String> bParams) {
         LinearLayout row = new LinearLayout(this);
@@ -241,14 +241,14 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         Button a = new Button(this);
         a.setText(aText);
         a.setOnClickListener(v -> {
-            String r = CarControl.send(this, metaId, aParams);
+            String r = CarControl.send(this, target, metaId, aParams);
             Toast.makeText(this, label + " " + aText + " (" + metaId + "): " + r, Toast.LENGTH_SHORT).show();
         });
         row.addView(a);
         Button b = new Button(this);
         b.setText(bText);
         b.setOnClickListener(v -> {
-            String r = CarControl.send(this, metaId, bParams);
+            String r = CarControl.send(this, target, metaId, bParams);
             Toast.makeText(this, label + " " + bText + " (" + metaId + "): " + r, Toast.LENGTH_SHORT).show();
         });
         row.addView(b);

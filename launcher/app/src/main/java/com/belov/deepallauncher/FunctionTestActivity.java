@@ -44,6 +44,7 @@ public class FunctionTestActivity extends Activity {
     private ArrayAdapter<String> adapter;
     private TextView status;
     private EditText paramsField;
+    private EditText targetField;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +74,14 @@ public class FunctionTestActivity extends Activity {
         paramsField.setSingleLine(true);
         paramsField.setTextSize(12);
         root.addView(paramsField);
+
+        targetField = new EditText(this);
+        targetField.setHint("приёмник: пусто=авто · dc · hvac · pkg/cls");
+        targetField.setTextColor(Color.WHITE);
+        targetField.setHintTextColor(Color.GRAY);
+        targetField.setSingleLine(true);
+        targetField.setTextSize(12);
+        root.addView(targetField);
 
         status = tv(13, Color.rgb(29, 158, 117));
         status.setText("—");
@@ -108,10 +117,25 @@ public class FunctionTestActivity extends Activity {
 
     private void send(Fn f) {
         Map<String, String> p = parseParams();
-        String result = CarControl.send(this, f.metaId, p);
-        String msg = f.metaId + " " + f.ru + (p == null ? "" : " " + p) + ": " + result;
+        String target = targetField.getText().toString().trim();
+        if (target.isEmpty()) target = guessTarget(f);
+        String result = CarControl.send(this, target, f.metaId, p);
+        String msg = f.metaId + " " + f.ru + " →" + (target.isEmpty() ? "dc" : target)
+                + (p == null ? "" : " " + p) + ": " + result;
         status.setText(msg);
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Guess the owning action service from the function's category/name. */
+    private String guessTarget(Fn f) {
+        String s = (f.cat + " " + f.en + " " + f.ru).toLowerCase(Locale.ROOT);
+        if (s.contains("hvac") || s.contains("climate") || s.contains("aircon")
+                || s.contains("air_con") || s.contains("defrost") || s.contains("blow")
+                || s.contains("fan") || s.contains("temperature") || s.contains("климат")
+                || s.contains("кондицион") || s.contains("обдув") || s.contains("вентил")) {
+            return "hvac";
+        }
+        return "dc";
     }
 
     private void applyFilter(String q) {

@@ -131,6 +131,9 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
         addControlRow(panel, "Зеркала", 1094, 1095, "Разложить", "Сложить");
         addControlRow(panel, "Обогрев зеркал", 1360, 1361, "Вкл", "Выкл");
         addControlRow(panel, "Обогрев руля", 1307, 1308, "Вкл", "Выкл");
+        addParamRow(panel, "Темп. водителя", 1276,
+                "+°", map("position", "main_driver", "scale_offset", "temperature_up"),
+                "−°", map("position", "main_driver", "scale_offset", "temperature_down"));
 
         Button testBtn = new Button(this);
         testBtn.setText("Тест всех функций");
@@ -219,8 +222,43 @@ public class MainActivity extends Activity implements CarDataReader.Listener {
     }
 
     private void sendMeta(int metaId, String label) {
-        String result = CarControl.send(this, metaId, null);
+        String result = CarControl.send(this, metaId, (String) null);
         Toast.makeText(this, label + " (" + metaId + "): " + result, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Control row whose buttons send the same metaId with different param maps. */
+    private void addParamRow(LinearLayout panel, String label, int metaId,
+                             String aText, java.util.Map<String, String> aParams,
+                             String bText, java.util.Map<String, String> bParams) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(4), 0, 0);
+        TextView lbl = text(14, Color.WHITE);
+        lbl.setText(label);
+        lbl.setWidth(dp(150));
+        row.addView(lbl);
+        Button a = new Button(this);
+        a.setText(aText);
+        a.setOnClickListener(v -> {
+            String r = CarControl.send(this, metaId, aParams);
+            Toast.makeText(this, label + " " + aText + " (" + metaId + "): " + r, Toast.LENGTH_SHORT).show();
+        });
+        row.addView(a);
+        Button b = new Button(this);
+        b.setText(bText);
+        b.setOnClickListener(v -> {
+            String r = CarControl.send(this, metaId, bParams);
+            Toast.makeText(this, label + " " + bText + " (" + metaId + "): " + r, Toast.LENGTH_SHORT).show();
+        });
+        row.addView(b);
+        panel.addView(row);
+    }
+
+    private static java.util.Map<String, String> map(String... kv) {
+        java.util.Map<String, String> m = new java.util.LinkedHashMap<>();
+        for (int i = 0; i + 1 < kv.length; i += 2) m.put(kv[i], kv[i + 1]);
+        return m;
     }
 
     /** Gear values confirmed on the car: 0 = P, 1 = R, 2 = N, 3 = D. */

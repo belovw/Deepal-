@@ -41,6 +41,21 @@ public final class CarControl {
 
     /** op may be null, or "open"/"close" for functions that need it. */
     public static String send(Context ctx, int metaId, String op) {
+        java.util.Map<String, String> p = null;
+        if (op != null) {
+            p = new java.util.LinkedHashMap<>();
+            p.put("op", op);
+        }
+        return send(ctx, metaId, p);
+    }
+
+    /**
+     * Send a function with arbitrary params. Each entry key=value becomes
+     * params[key] = [{canonical:value, literal:value}] in ActionNluData —
+     * the structure the assistant uses (e.g. position=main_driver,
+     * scale_offset=temperature_up for climate).
+     */
+    public static String send(Context ctx, int metaId, java.util.Map<String, String> paramMap) {
         try {
             JSONObject operation = new JSONObject();
             operation.put("metaId", metaId);
@@ -48,11 +63,13 @@ public final class CarControl {
             operation.put("order", 0);
             operation.put("type", "");
             JSONObject params = new JSONObject();
-            if (op != null) {
-                JSONObject p = new JSONObject();
-                p.put("canonical", op);
-                p.put("literal", op);
-                params.put("op", new JSONArray().put(p));
+            if (paramMap != null) {
+                for (java.util.Map.Entry<String, String> e : paramMap.entrySet()) {
+                    JSONObject p = new JSONObject();
+                    p.put("canonical", e.getValue());
+                    p.put("literal", e.getValue());
+                    params.put(e.getKey(), new JSONArray().put(p));
+                }
             }
             operation.put("params", params);
 

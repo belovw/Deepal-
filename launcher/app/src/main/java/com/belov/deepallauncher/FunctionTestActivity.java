@@ -5,11 +5,8 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -19,13 +16,17 @@ import android.widget.Toast;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Test screen: every function from the firmware catalog (metaId + name).
  * Tap a row to send that metaId through the assistant action pipeline.
- * The op switch adds params.op = open/close for functions that need it.
+ * The params field adds ActionNluData params, e.g.:
+ *   op=open
+ *   position=main_driver;scale_offset=temperature_up   (climate)
  */
 public class FunctionTestActivity extends Activity {
 
@@ -35,16 +36,14 @@ public class FunctionTestActivity extends Activity {
         Fn(int metaId, String ru, String en, String cat) {
             this.metaId = metaId; this.ru = ru; this.en = en; this.cat = cat;
         }
-        String line() {
-            return metaId + " · " + ru + "   [" + cat + "]";
-        }
+        String line() { return metaId + " · " + ru + "   [" + cat + "]"; }
     }
 
     private final List<Fn> all = new ArrayList<>();
     private final List<Fn> shown = new ArrayList<>();
     private ArrayAdapter<String> adapter;
     private TextView status;
-    private String op = null; // null | "open" | "close"
+    private EditText paramsField;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,25 +66,13 @@ public class FunctionTestActivity extends Activity {
         filter.setSingleLine(true);
         root.addView(filter);
 
-        // op switch
-        LinearLayout opRow = new LinearLayout(this);
-        opRow.setOrientation(LinearLayout.HORIZONTAL);
-        opRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView opLbl = tv(13, Color.GRAY);
-        opLbl.setText("параметр op: ");
-        opRow.addView(opLbl);
-        final Button bNone = new Button(this), bOpen = new Button(this), bClose = new Button(this);
-        bNone.setText("нет"); bOpen.setText("open"); bClose.setText("close");
-        View.OnClickListener opSel = v -> {
-            op = (v == bOpen) ? "open" : (v == bClose) ? "close" : null;
-            bNone.setAlpha(op == null ? 1f : 0.5f);
-            bOpen.setAlpha("open".equals(op) ? 1f : 0.5f);
-            bClose.setAlpha("close".equals(op) ? 1f : 0.5f);
-        };
-        bNone.setOnClickListener(opSel); bOpen.setOnClickListener(opSel); bClose.setOnClickListener(opSel);
-        opSel.onClick(bNone);
-        opRow.addView(bNone); opRow.addView(bOpen); opRow.addView(bClose);
-        root.addView(opRow);
+        paramsField = new EditText(this);
+        paramsField.setHint("params (необязательно): op=open  ·  position=main_driver;scale_offset=temperature_up");
+        paramsField.setTextColor(Color.WHITE);
+        paramsField.setHintTextColor(Color.GRAY);
+        paramsField.setSingleLine(true);
+        paramsField.setTextSize(12);
+        root.addView(paramsField);
 
         status = tv(13, Color.rgb(29, 158, 117));
         status.setText("—");
@@ -107,9 +94,22 @@ public class FunctionTestActivity extends Activity {
         applyFilter("");
     }
 
+    /** Parse "k=v;k2=v2" into an ordered map, or null if empty. */
+    private Map<String, String> parseParams() {
+        String raw = paramsField.getText().toString().trim();
+        if (raw.isEmpty()) return null;
+        Map<String, String> m = new LinkedHashMap<>();
+        for (String pair : raw.split("[;,]")) {
+            int i = pair.indexOf('=');
+            if (i > 0) m.put(pair.substring(0, i).trim(), pair.substring(i + 1).trim());
+        }
+        return m.isEmpty() ? null : m;
+    }
+
     private void send(Fn f) {
-        String result = CarControl.send(this, f.metaId, op);
-        String msg = f.metaId + " " + f.ru + (op == null ? "" : " [" + op + "]") + ": " + result;
+        Map<String, String> p = parseParams();
+        String result = CarControl.send(this, f.metaId, p);
+        String msg = f.metaId + " " + f.ru + (p == null ? "" : " " + p) + ": " + result;
         status.setText(msg);
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }

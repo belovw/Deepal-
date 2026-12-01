@@ -33,12 +33,17 @@ import java.util.Map;
 public class MainActivity extends Activity implements CarDataReader.Listener {
 
     /** Topic from the head unit log -> label shown on the car panel. */
-    private static final Map<String, String> CAR_LABELS = new HashMap<>();
+    private static final Map<String, String> CAR_LABELS = new java.util.LinkedHashMap<>();
     static {
         CAR_LABELS.put("DrivingInfo/Speed", "Скорость, км/ч");
         CAR_LABELS.put("DrivingInfo/Gear", "Передача");
         CAR_LABELS.put("DrivingInfo/SteeringWheelAngle", "Руль, ° (+ влево)");
         CAR_LABELS.put("EnergyInfo/LowVoltBatteryVoltage", "АКБ 12 В, В");
+        CAR_LABELS.put("EnergyInfo/SocPercent", "Заряд батареи, %");
+        CAR_LABELS.put("EnergyInfo/SocResidualRange", "Запас хода (эл.), км");
+        CAR_LABELS.put("EnergyInfo/FuelResidualRange", "Запас хода (топливо), км");
+        CAR_LABELS.put("DrivingInfo/TotalDriveDistance", "Пробег, км");
+        CAR_LABELS.put("DrivingInfo/EnginePower", "Мощность (+тяга/−рекуп.)");
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
